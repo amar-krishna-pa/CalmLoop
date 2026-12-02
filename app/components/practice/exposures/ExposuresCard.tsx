@@ -79,7 +79,7 @@ export default function ExposuresCard() {
       <div className="modal-scrollbar -m-1 min-h-0 flex-1 overflow-y-auto p-1">
         {error ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-            <p role="alert" className="text-sm text-muted">
+            <p role="alert" className="text-sm text-warning-text">
               {error}
             </p>
 

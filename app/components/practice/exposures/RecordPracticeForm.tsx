@@ -123,7 +123,7 @@ export default function RecordPracticeForm({
           </label>
           <p id={`${ratingId}-help`} className="text-xs text-muted">
             How distressing did it feel after practice? 0 means no distress; 10
-            means extreme distress.
+            means very intense distress.
           </p>
 
           <SudsDropdown
@@ -141,7 +141,7 @@ export default function RecordPracticeForm({
           <p
             id={`${ratingId}-feedback`}
             aria-live="polite"
-            className="text-xs text-danger empty:hidden"
+            className="text-xs text-warning-text empty:hidden"
           >
             {validation}
           </p>
@@ -160,7 +160,7 @@ export default function RecordPracticeForm({
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <p role="alert" className="pb-3 text-xs text-danger">
+              <p role="alert" className="pb-3 text-xs text-warning-text">
                 {error}
               </p>
             </motion.div>

@@ -95,7 +95,7 @@ export default function CompulsionsToAvoidEditor({
                               ),
                             })
                           }
-                          className="icon-btn h-10 w-10 shrink-0 cursor-pointer hover:border-danger hover:text-danger"
+                          className="icon-btn h-10 w-10 shrink-0 cursor-pointer"
                         >
                           <LuTrash2 size={14} aria-hidden="true" />
                         </button>

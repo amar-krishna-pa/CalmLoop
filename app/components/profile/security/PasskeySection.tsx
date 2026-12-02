@@ -45,25 +45,30 @@ export default function PasskeySection() {
 
   useEffect(() => {
     let active = true;
-    authClient.passkey.listUserPasskeys()
+    authClient.passkey
+      .listUserPasskeys()
       .then(({ data, error }) => {
         if (!active) return;
-        if (error) setLoadError("We couldn’t load your passkeys. You can try again.");
+        if (error)
+          setLoadError("We couldn’t load your passkeys. You can try again.");
         else setPasskeys(data ?? []);
       })
       .catch(() => {
-        if (active) setLoadError("We couldn’t load your passkeys. You can try again.");
+        if (active)
+          setLoadError("We couldn’t load your passkeys. You can try again.");
       })
       .finally(() => {
         if (active) setLoadingPasskeys(false);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function handleAddPasskey() {
     if (!passkeyName.trim()) {
       setNameError(
-        "A name helps you recognize this passkey later. For example, My phone."
+        "A name helps you recognize this passkey later. For example, My phone.",
       );
       return;
     }
@@ -135,8 +140,9 @@ export default function PasskeySection() {
             onKeyDown={(e) => e.key === "Enter" && handleAddPasskey()}
             placeholder="For example, My phone"
             disabled={addingPasskey}
-            className={cn("min-w-0 flex-1 px-3 py-2 rounded-lg text-sm border bg-transparent text-primary placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-60",
-              nameError ? "border-danger focus:ring-danger" : "border-subtle"
+            className={cn(
+              "min-w-0 flex-1 px-3 py-2 rounded-lg text-sm border bg-transparent text-primary placeholder:text-[var(--text-muted)] disabled:opacity-60",
+              nameError ? "border-warning-border" : "border-subtle",
             )}
           />
           <button
@@ -159,7 +165,7 @@ export default function PasskeySection() {
         </div>
         <p
           aria-live="polite"
-          className="h-12 overflow-y-auto text-xs text-danger mt-1 mb-2"
+          className="h-12 overflow-y-auto text-xs text-warning-text mt-1 mb-2"
         >
           {nameError}
         </p>
@@ -168,8 +174,18 @@ export default function PasskeySection() {
       <div className="h-60 overflow-y-auto rounded-xl border border-subtle space-y-2">
         {loadError && passkeys === null ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
-            <p role="alert" className="text-sm text-muted">{loadError}</p>
-            <button type="button" disabled={loadingPasskeys} className="btn-accent flex h-8 w-24 items-center justify-center py-0" onClick={() => { setLoadingPasskeys(true); void fetchPasskeys(); }}>
+            <p role="alert" className="text-sm text-warning-text">
+              {loadError}
+            </p>
+            <button
+              type="button"
+              disabled={loadingPasskeys}
+              className="btn-accent flex h-8 w-24 items-center justify-center py-0"
+              onClick={() => {
+                setLoadingPasskeys(true);
+                void fetchPasskeys();
+              }}
+            >
               {loadingPasskeys ? <LoadingSpinner /> : "Try again"}
             </button>
           </div>
@@ -207,7 +223,7 @@ export default function PasskeySection() {
               <button
                 onClick={() => handleDeletePasskey(pk.id)}
                 disabled={deletingId === pk.id}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition-colors disabled:opacity-40"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-muted hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors disabled:opacity-40"
                 aria-label="Remove passkey"
               >
                 {deletingId === pk.id ? <LoadingSpinner /> : <LuTrash2 />}

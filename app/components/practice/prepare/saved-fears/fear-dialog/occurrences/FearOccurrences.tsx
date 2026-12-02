@@ -79,7 +79,7 @@ export default function FearOccurrences({
       <div className="min-h-52">
         {error ? (
           <div className="space-y-2">
-            <p role="alert" className="text-sm text-muted">
+            <p role="alert" className="text-sm text-warning-text">
               {error}
             </p>
             <button
@@ -128,7 +128,7 @@ export default function FearOccurrences({
                         type="button"
                         onClick={() => onEdit({ occurrence })}
                         aria-label="Edit entry"
-                        className="cursor-pointer rounded-lg py-1 text-sm font-medium text-accent transition-opacity duration-fast hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="cursor-pointer rounded-lg py-1 text-sm font-medium text-accent transition-colors duration-fast hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         Edit
                       </button>
@@ -160,7 +160,7 @@ export default function FearOccurrences({
                           current === occurrence.id ? null : occurrence.id,
                         )
                       }
-                      className="cursor-pointer rounded-lg py-1 text-xs font-medium text-accent transition-opacity duration-fast hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="cursor-pointer rounded-lg py-1 text-xs font-medium text-accent transition-colors duration-fast hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {areBehaviorsExpanded
                         ? "Hide safety behaviors"

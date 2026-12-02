@@ -35,10 +35,10 @@ export default function Header({
   useEffect(() => setMounted(true), []);
 
   return (
-    <header className="sticky top-0 z-50 w-full px-4 sm:px-6 h-14 flex items-center justify-between bg-surface/80 backdrop-blur-md border-b border-subtle">
+    <header className="sticky top-0 z-50 w-full px-4 sm:px-6 h-14 flex items-center justify-between bg-[var(--bg-surface)]/80 backdrop-blur-md border-b border-subtle">
       <div className="flex items-center h-full">
         <Link
-          href={isAuthenticated ? '/today' : '/'}
+          href={isAuthenticated ? "/today" : "/"}
           className="text-brand font-semibold tracking-tight text-accent mr-4 px-1"
         >
           CalmLoop
@@ -49,10 +49,7 @@ export default function Header({
             aria-label="Main navigation"
             className="hidden sm:flex items-center h-full"
           >
-            <span
-              className="w-0.5 h-4 bg-black/15 dark:bg-white/20 mr-1"
-              aria-hidden="true"
-            />
+            <span className="w-0.5 h-4 bg-subtle mr-1" aria-hidden="true" />
             {NAV_ITEMS.map((item) => (
               <NavItem
                 key={item.href}
@@ -72,11 +69,17 @@ export default function Header({
 
         {mounted && (
           <button
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
             aria-label="Toggle theme"
             className="icon-btn cursor-pointer"
           >
-            {resolvedTheme === "dark" ? <GoSun size={15} /> : <GoMoon size={15} />}
+            {resolvedTheme === "dark" ? (
+              <GoSun size={15} />
+            ) : (
+              <GoMoon size={15} />
+            )}
           </button>
         )}
 

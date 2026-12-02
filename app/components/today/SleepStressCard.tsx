@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/app/lib/cn";
 import { useState } from "react";
 import { LuMoon, LuZap } from "react-icons/lu";
 
@@ -26,21 +27,27 @@ export default function SleepStressCard() {
     <div className="bg-card border border-subtle rounded-xl p-4 flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold text-primary">Sleep and stress</h2>
-        <div className="flex rounded-lg border border-subtle overflow-hidden text-xs">
+        <div className="flex rounded-lg border border-subtle text-xs">
           <button
             onClick={() => setTab("sleep")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 transition-colors cursor-pointer ${
-              isSleep ? "bg-accent text-on-accent" : "text-muted hover:bg-surface"
-            }`}
+            className={cn(
+              "flex items-center gap-1.5 rounded-l-lg px-3 py-1.5 transition-colors cursor-pointer focus-visible:relative focus-visible:z-10",
+              isSleep
+                ? "bg-accent text-on-accent"
+                : "text-muted hover:bg-[var(--bg-surface)]",
+            )}
           >
             <LuMoon size={11} />
             Sleep
           </button>
           <button
             onClick={() => setTab("stress")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 transition-colors cursor-pointer ${
-              !isSleep ? "bg-accent text-on-accent" : "text-muted hover:bg-surface"
-            }`}
+            className={cn(
+              "flex items-center gap-1.5 rounded-r-lg px-3 py-1.5 transition-colors cursor-pointer focus-visible:relative focus-visible:z-10",
+              !isSleep
+                ? "bg-accent text-on-accent"
+                : "text-muted hover:bg-[var(--bg-surface)]",
+            )}
           >
             <LuZap size={11} />
             Stress
@@ -54,18 +61,27 @@ export default function SleepStressCard() {
           const max = isSleep ? maxSleep : maxStress;
           const barColor = isSleep
             ? "bg-accent/70"
-            : (d.stress ?? 0) >= 7
-            ? "bg-danger/60"
-            : (d.stress ?? 0) >= 4
-            ? "bg-warning-text/60"
-            : "bg-success/60";
+            : (value ?? 0) >= (2 * max) / 3
+              ? "bg-scale-high"
+              : (value ?? 0) >= max / 3
+                ? "bg-scale-mid"
+                : "bg-scale-low";
 
           return (
-            <div key={d.day} className="flex-1 flex flex-col items-center gap-1">
-              <div className="w-full bg-surface rounded-sm relative" style={{ height: 48 }}>
+            <div
+              key={d.day}
+              className="flex-1 flex flex-col items-center gap-1"
+            >
+              <div
+                className="w-full bg-surface rounded-sm relative"
+                style={{ height: 48 }}
+              >
                 {value != null && (
                   <div
-                    className={`absolute bottom-0 w-full ${barColor} rounded-sm transition-all duration-500`}
+                    className={cn(
+                      "absolute bottom-0 w-full rounded-sm transition-all duration-500",
+                      barColor,
+                    )}
                     style={{ height: `${(value / max) * 100}%` }}
                   />
                 )}
@@ -77,7 +93,9 @@ export default function SleepStressCard() {
       </div>
 
       <p className="text-xs text-muted">
-        {isSleep ? "Example week: hours of sleep per night" : "Example week: stress level out of 10"}
+        {isSleep
+          ? "Example week: hours of sleep per night"
+          : "Example week: stress level out of 10"}
       </p>
     </div>
   );

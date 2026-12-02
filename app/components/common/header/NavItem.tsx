@@ -8,12 +8,17 @@ type NavItemProps =
   | { label: string; isActive: boolean; href: string; onClick?: never }
   | { label: string; isActive: boolean; onClick: () => void; href?: never };
 
-export default function NavItem({ label, isActive, href, onClick }: NavItemProps) {
+export default function NavItem({
+  label,
+  isActive,
+  href,
+  onClick,
+}: NavItemProps) {
   const className = cn(
     "relative h-14 flex items-center px-3 pb-0.5 text-sm",
     isActive
       ? "text-primary"
-      : "text-primary/50 hover:text-primary"
+      : "text-[var(--text-primary)]/50 hover:text-[var(--text-primary)]",
   );
 
   const content = (
@@ -32,7 +37,11 @@ export default function NavItem({ label, isActive, href, onClick }: NavItemProps
 
   if (href) {
     return (
-      <Link href={href} className={className} aria-current={isActive ? "page" : undefined}>
+      <Link
+        href={href}
+        className={className}
+        aria-current={isActive ? "page" : undefined}
+      >
         {content}
       </Link>
     );

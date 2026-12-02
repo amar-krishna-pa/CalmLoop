@@ -76,7 +76,7 @@ export default function ExposureTaskFields({
         <p
           id={`${formId}-action-feedback`}
           aria-live="polite"
-          className="text-xs text-danger empty:hidden"
+          className="text-xs text-warning-text empty:hidden"
         >
           {fieldErrors.action?.[0]}
         </p>
@@ -94,7 +94,7 @@ export default function ExposureTaskFields({
         <p
           id={`${formId}-compulsions-feedback`}
           aria-live="polite"
-          className="text-xs text-danger empty:hidden"
+          className="text-xs text-warning-text empty:hidden"
         >
           {fieldErrors.compulsionsToAvoid?.[0]}
         </p>
@@ -109,7 +109,7 @@ export default function ExposureTaskFields({
         </label>
         <p id={`${formId}-distress-help`} className="text-xs text-muted">
           How distressing do you expect this task to feel? 0 means no distress;
-          10 means extreme distress.
+          10 means very intense distress.
         </p>
         <SudsDropdown
           id={`${formId}-distress`}
@@ -124,7 +124,7 @@ export default function ExposureTaskFields({
         <p
           id={`${formId}-distress-feedback`}
           aria-live="polite"
-          className="text-xs text-danger empty:hidden"
+          className="text-xs text-warning-text empty:hidden"
         >
           {fieldErrors.expectedSuds?.[0]}
         </p>

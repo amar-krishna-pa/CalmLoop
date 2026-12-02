@@ -118,7 +118,7 @@ export default function Modal({
           <button
             onClick={onClose}
             aria-label="Close"
-            className="icon-btn shrink-0 cursor-pointer text-muted hover:text-primary transition-colors"
+            className="icon-btn shrink-0 cursor-pointer text-muted hover:text-[var(--text-primary)] transition-colors"
           >
             <LuX size={15} />
           </button>

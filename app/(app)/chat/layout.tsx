@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "transition-transform md:transition-[width] duration-200",
           isOpen
             ? "translate-x-0 md:w-64"
-            : "-translate-x-full md:w-0 md:overflow-hidden"
+            : "-translate-x-full md:w-0 md:overflow-hidden",
         )}
       >
         <ChatSessionsSidebar currentSessionId={chatSessionId} />
@@ -33,7 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/40 z-30 md:hidden"
+          className="fixed inset-0 bg-[var(--modal-overlay)] z-30 md:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}

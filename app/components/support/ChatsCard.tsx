@@ -36,7 +36,7 @@ export default function ChatsCard() {
           <li key={s.id}>
             <Link
               href={`/chat/${s.id}`}
-              className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface transition-colors duration-150"
+              className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[var(--bg-surface)] transition-colors duration-150"
             >
               <LuMessageSquare size={14} className="text-muted shrink-0" />
               <div className="flex-1 min-w-0">

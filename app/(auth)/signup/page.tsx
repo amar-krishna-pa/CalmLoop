@@ -16,11 +16,15 @@ export default function SignUpPage() {
     try {
       const { error } = await authClient.signIn.social({ provider: "google" });
       if (error) {
-        toast.error("We couldn’t create your account with Google. You can try again.");
+        toast.error(
+          "We couldn’t create your account with Google. You can try again.",
+        );
       }
     } catch (err) {
       console.error(err);
-      toast.error("We couldn’t create your account with Google. You can try again.");
+      toast.error(
+        "We couldn’t create your account with Google. You can try again.",
+      );
     } finally {
       setLoading(null);
     }
@@ -62,11 +66,17 @@ export default function SignUpPage() {
 
           <p className="text-caption text-muted text-center mt-4 leading-relaxed">
             By creating an account you agree to our &nbsp;
-            <Link href="#" className="underline hover:text-primary">
+            <Link
+              href="#"
+              className="underline hover:text-[var(--text-primary)]"
+            >
               Terms of service
             </Link>
             &nbsp; and &nbsp;
-            <Link href="#" className="underline hover:text-primary">
+            <Link
+              href="#"
+              className="underline hover:text-[var(--text-primary)]"
+            >
               Privacy policy
             </Link>
             .

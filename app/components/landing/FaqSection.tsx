@@ -15,7 +15,7 @@ function FaqItem({ question, answer }: FaqItemProps) {
     <div className="border border-subtle bg-card rounded-xl overflow-hidden transition-all duration-300">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-6 cursor-pointer focus:outline-none text-left"
+        className="w-full flex items-center justify-between p-6 cursor-pointer text-left"
         aria-expanded={isOpen}
       >
         <span className="font-semibold text-sm md:text-base text-primary">
@@ -67,9 +67,7 @@ export default function FaqSection() {
   return (
     <section className="w-full mx-auto max-w-4xl px-6 py-24">
       <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold tracking-tight">
-          Common questions
-        </h2>
+        <h2 className="text-3xl font-bold tracking-tight">Common questions</h2>
       </div>
 
       <div className="space-y-4 w-full">

@@ -19,7 +19,7 @@ export default function AuthButton({
     <button
       onClick={handleClick}
       disabled={loading !== null}
-      className="w-80 border border-subtle bg-card hover:bg-surface rounded-lg px-4 py-2.5 text-sm font-medium text-primary flex justify-center cursor-pointer"
+      className="w-80 border border-subtle bg-card hover:bg-[var(--bg-surface)] rounded-lg px-4 py-2.5 text-sm font-medium text-primary flex justify-center cursor-pointer"
     >
       <div className="flex items-center gap-3">
         <span className="w-5 h-5 flex items-center justify-center">

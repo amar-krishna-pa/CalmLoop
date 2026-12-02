@@ -28,7 +28,7 @@ type MenuPosition = {
 
 function getOptionLabel({ value }: { value: number }) {
   if (value === 0) return "0 — No distress";
-  if (value === 10) return "10 — Extreme distress";
+  if (value === 10) return "10 — Very intense distress";
   return String(value);
 }
 

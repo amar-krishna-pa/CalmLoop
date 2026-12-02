@@ -1,7 +1,7 @@
 export default function PhilosophySection() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-12">
-      <div className="rounded-3xl border border-subtle bg-surface/30 p-8 md:p-12">
+      <div className="rounded-3xl border border-subtle bg-[var(--bg-surface)]/30 p-8 md:p-12">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-accent">
@@ -11,7 +11,8 @@ export default function PhilosophySection() {
               Understanding the loop
             </h2>
             <p className="mt-4 text-muted text-sm leading-relaxed">
-              OCD can bring a strong urge to resolve a doubt. CalmLoop offers space to notice that urge and consider what you want to do next.
+              OCD can bring a strong urge to resolve a doubt. CalmLoop offers
+              space to notice that urge and consider what you want to do next.
             </p>
           </div>
 
@@ -23,7 +24,8 @@ export default function PhilosophySection() {
               <div>
                 <h4 className="font-bold text-sm">Repeated checking</h4>
                 <p className="text-xs text-muted mt-1">
-                  Checking or asking for reassurance may bring brief relief. The doubt can return.
+                  Checking or asking for reassurance may bring brief relief. The
+                  doubt can return.
                 </p>
               </div>
             </div>
@@ -37,7 +39,8 @@ export default function PhilosophySection() {
                   Making room for uncertainty
                 </h4>
                 <p className="text-xs text-muted mt-1">
-                  Practice can involve leaving a doubt unresolved while doing something that matters to you.
+                  Practice can involve leaving a doubt unresolved while doing
+                  something that matters to you.
                 </p>
               </div>
             </div>

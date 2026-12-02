@@ -160,7 +160,7 @@ export default function EditOccurrenceForm({
               >
                 <div className="space-y-2">
                   {error && (
-                    <p role="alert" className="text-sm text-danger">
+                    <p role="alert" className="text-sm text-warning-text">
                       {error}
                     </p>
                   )}
@@ -183,7 +183,7 @@ export default function EditOccurrenceForm({
               if (!savingRef.current) onDiscard();
             }}
             disabled={isSaving}
-            className="min-h-11 w-full cursor-pointer rounded-lg border border-transparent px-5 text-compact font-medium text-muted transition-colors duration-fast hover:border-subtle/60 hover:bg-modal-section hover:text-primary sm:w-auto"
+            className="min-h-11 w-full cursor-pointer rounded-lg border border-transparent px-5 text-compact font-medium text-muted transition-colors duration-fast hover:border-subtle/60 hover:bg-modal-section hover:text-[var(--text-primary)] sm:w-auto"
           >
             Discard
           </button>

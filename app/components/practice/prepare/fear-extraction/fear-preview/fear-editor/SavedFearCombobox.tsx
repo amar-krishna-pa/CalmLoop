@@ -92,7 +92,7 @@ export default function SavedFearCombobox({
             setOpen(!isExpanded);
             if (!isExpanded) onLoad();
           }}
-          className="flex min-h-5 items-center text-left text-2xs font-medium text-accent cursor-pointer transition-opacity duration-fast hover:opacity-80"
+          className="flex min-h-5 items-center text-left text-2xs font-medium text-accent cursor-pointer transition-colors duration-fast hover:bg-[var(--bg-surface)]"
         >
           <AnimatePresence initial={false} mode="wait">
             <motion.span

@@ -4,14 +4,14 @@ import { cn } from "@/app/lib/cn";
 import LoadingSpinner from "@/app/components/loaders/LoadingSpinner";
 import { LuTrash2, LuX } from "react-icons/lu";
 
-interface Props {
+type Props = {
   isDeleteMode: boolean;
   selectedCount: number;
   isDeleting: boolean;
   onEnterDeleteMode: () => void;
   onCancel: () => void;
   onDelete: () => void;
-}
+};
 
 export default function SidebarDeleteControls({
   isDeleteMode,
@@ -25,10 +25,10 @@ export default function SidebarDeleteControls({
     return (
       <button
         onClick={onEnterDeleteMode}
-        className="flex items-center gap-2 w-full px-3 py-2 rounded-lg cursor-pointer text-sm font-medium border border-subtle text-danger transition-colors duration-150 hover:bg-danger/10"
+        className="flex items-center gap-2 w-full px-3 py-2 rounded-lg cursor-pointer text-sm font-medium border border-subtle text-muted transition-colors duration-fast hover:bg-surface"
       >
         <LuTrash2 size={13} />
-        Delete chat history
+        Select chats to delete
       </button>
     );
   }
@@ -38,7 +38,7 @@ export default function SidebarDeleteControls({
       <button
         onClick={onCancel}
         disabled={isDeleting}
-        className="flex items-center justify-center gap-2 flex-1 px-3 py-2 rounded-lg cursor-pointer text-sm font-medium border border-subtle text-muted transition-colors duration-150 hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex items-center justify-center gap-2 flex-1 px-3 py-2 rounded-lg cursor-pointer text-sm font-medium border border-subtle text-muted transition-colors duration-150 hover:bg-[var(--bg-surface)] disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <LuX size={13} />
         Cancel
@@ -51,16 +51,16 @@ export default function SidebarDeleteControls({
           "flex items-center justify-center gap-2 flex-1 px-3 py-2 rounded-lg",
           "text-sm font-medium transition-colors duration-150",
           selectedCount === 0 || isDeleting
-            ? "bg-danger/20 text-danger/50 cursor-not-allowed"
-            : "bg-danger text-white cursor-pointer hover:opacity-90"
+            ? "border border-subtle text-muted cursor-not-allowed"
+            : "border border-danger bg-danger/10 text-primary cursor-pointer hover:bg-danger/20",
         )}
       >
         {isDeleting ? <LoadingSpinner size={14} /> : <LuTrash2 size={13} />}
         {isDeleting
           ? "Deleting…"
           : selectedCount === 0
-          ? "Delete"
-          : `Delete (${selectedCount})`}
+            ? "Delete"
+            : `Delete (${selectedCount})`}
       </button>
     </div>
   );

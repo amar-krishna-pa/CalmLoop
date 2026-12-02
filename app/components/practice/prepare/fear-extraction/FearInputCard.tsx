@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { LuPencilLine } from "react-icons/lu";
 import { toast } from "sonner";
 
@@ -14,6 +14,7 @@ type Props = {
 };
 
 export default function FearInputCard({ onSaved }: Props) {
+  const inputId = useId();
   const [value, setValue] = useState("");
   const [isExtracting, setIsExtracting] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -94,31 +95,39 @@ export default function FearInputCard({ onSaved }: Props) {
               Describe a situation
             </h2>
           </div>
-          <p className="text-xs text-muted">
-            Tell us what happened, as you would to a friend.
+          <p id={`${inputId}-help`} className="text-xs text-muted">
+            Start with one sentence about what happened. If it helps, include
+            what you feared or how you responded.
           </p>
         </div>
 
         <div className="flex flex-1 min-h-0 flex-col gap-3">
+          <label htmlFor={inputId} className="sr-only">
+            What happened?
+          </label>
           <textarea
+            id={inputId}
+            aria-describedby={`${inputId}-help`}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="What happened?"
             disabled={isExtracting}
             maxLength={5000}
-            className="min-h-0 flex-1 w-full resize-none rounded-xl border border-subtle bg-primary px-3 py-2 text-sm text-primary placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/10 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-0 flex-1 w-full resize-none rounded-xl border border-subtle bg-primary px-3 py-2 text-sm text-primary placeholder:text-[var(--text-muted)] transition-colors focus:border-accent disabled:cursor-not-allowed disabled:opacity-60"
           />
 
           <div className="flex items-center justify-between gap-3 px-1">
-            <span className="text-caption text-muted">
-              One sentence is enough to begin
-            </span>
+            <p id={`${inputId}-ai`} className="text-xs text-muted">
+              We use AI entry and saved fears and themes to suggest matches. You
+              can review and edit suggestions before saving.
+            </p>
             <button
               type="button"
               onClick={handleSubmit}
               disabled={!value.trim() || isExtracting}
               aria-label={isExtracting ? "Finding fears" : "Find fears"}
               aria-busy={isExtracting}
+              aria-describedby={`${inputId}-ai`}
               className="flex h-8 min-w-24 shrink-0 items-center justify-center rounded-lg bg-accent px-3 text-xs font-medium text-on-accent hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
             >
               {isExtracting ? <LoadingSpinner /> : "Find fears"}

@@ -78,7 +78,7 @@ export default function PracticeHistory({ exposureTaskId, taskAction }: Props) {
 
       {error ? (
         <div className="flex flex-wrap items-center gap-3">
-          <p role="alert" className="text-xs text-muted">
+          <p role="alert" className="text-xs text-warning-text">
             {error}
           </p>
 

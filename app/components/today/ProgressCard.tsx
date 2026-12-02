@@ -42,19 +42,28 @@ export default function ProgressCard() {
         </span>
       </div>
 
-      <p className="text-xs text-muted">Breaks are part of life. This count does not measure your progress.</p>
+      <p className="text-xs text-muted">
+        Breaks are part of life. This count does not measure your progress.
+      </p>
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-surface border border-subtle rounded-lg p-3">
           {streak === null && error ? (
-            <p className="h-8 text-2xl leading-8 text-muted" aria-label="We couldn’t load your activity">—</p>
+            <p
+              className="h-8 text-2xl leading-8 text-muted"
+              aria-label="We couldn’t load your activity"
+            >
+              —
+            </p>
           ) : streak === null ? (
             <Skeleton className="h-8 w-12" />
           ) : (
-            <p className="h-8 text-2xl leading-8 font-bold text-accent">{streak}</p>
+            <p className="h-8 text-2xl leading-8 font-bold text-accent">
+              {streak}
+            </p>
           )}
           <p className="text-xs text-muted mt-0.5">days</p>
           <p className="text-xs text-primary mt-1 font-medium">
-            Consecutive active days
+            Active days in a row
           </p>
         </div>
 

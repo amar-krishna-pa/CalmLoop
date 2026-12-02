@@ -1,3 +1,5 @@
+import { cn } from "@/app/lib/cn";
+
 type MedicationLog = {
   id: string;
   date: string;
@@ -26,7 +28,9 @@ const PLACEHOLDER_LOG: MedicationLog[] = [
 ];
 
 const takenCount = PLACEHOLDER_LOG.filter((l) => l.taken).length;
-const adherencePercent = Math.round((takenCount / PLACEHOLDER_LOG.length) * 100);
+const adherencePercent = Math.round(
+  (takenCount / PLACEHOLDER_LOG.length) * 100,
+);
 
 export default function MedicationTrackerCard() {
   return (
@@ -35,7 +39,8 @@ export default function MedicationTrackerCard() {
         <div>
           <h2 className="text-sm font-semibold text-primary">Medication</h2>
           <p className="text-xs text-muted mt-0.5">
-            {PLACEHOLDER_MEDICATION.name} · {PLACEHOLDER_MEDICATION.dose} · {PLACEHOLDER_MEDICATION.frequency}
+            {PLACEHOLDER_MEDICATION.name} · {PLACEHOLDER_MEDICATION.dose} ·{" "}
+            {PLACEHOLDER_MEDICATION.frequency}
           </p>
         </div>
         <div className="text-right">
@@ -55,23 +60,42 @@ export default function MedicationTrackerCard() {
             className="flex items-start gap-3 px-3 py-2 rounded-lg bg-surface border border-subtle"
           >
             <span
-              className={`mt-0.5 shrink-0 w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                log.taken ? "border-success bg-success" : "border-danger bg-danger/10"
-              }`}
+              className={cn(
+                "mt-0.5 shrink-0 w-4 h-4 rounded-full border-2 flex items-center justify-center",
+                log.taken
+                  ? "border-success text-success"
+                  : "border-subtle text-muted",
+              )}
             >
               {log.taken ? (
                 <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                  <path d="M1 4l2 2 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M1 4l2 2 4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               ) : (
                 <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                  <path d="M2 2l4 4M6 2l-4 4" stroke="#dc2626" strokeWidth="1.5" strokeLinecap="round" />
+                  <path
+                    d="M2 4h4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
                 </svg>
               )}
             </span>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <p className={`text-sm ${log.taken ? "text-primary" : "text-muted"}`}>
+                <p
+                  className={cn(
+                    "text-sm",
+                    log.taken ? "text-primary" : "text-muted",
+                  )}
+                >
                   {log.taken ? "Taken" : "Not taken"}
                 </p>
                 <span className="text-xs text-muted shrink-0">{log.date}</span>

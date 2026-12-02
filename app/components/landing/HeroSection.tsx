@@ -14,7 +14,8 @@ export default function HeroSection() {
       </h1>
 
       <p className="mt-8 max-w-2xl text-base md:text-lg text-muted font-normal leading-relaxed">
-        CalmLoop offers a place to describe what comes up, notice patterns and explore ways to respond. A short entry is enough to begin.
+        CalmLoop offers a place to describe what comes up, notice patterns and
+        explore ways to respond. A short entry is enough to begin.
       </p>
 
       <div className="mt-10 flex flex-col gap-4 sm:flex-row items-center justify-center w-full">
@@ -41,7 +42,7 @@ export default function HeroSection() {
 
         <a
           href="#how-it-works"
-          className="flex items-center justify-center gap-2 border border-subtle hover:bg-surface px-6 py-3 rounded-lg text-sm font-semibold text-primary transition-colors"
+          className="flex items-center justify-center gap-2 border border-subtle hover:bg-[var(--bg-surface)] px-6 py-3 rounded-lg text-sm font-semibold text-primary transition-colors"
         >
           How it works
         </a>

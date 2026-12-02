@@ -10,25 +10,25 @@ import { LuPencil } from "react-icons/lu";
 import ChatSessionItem from "./ChatSessionItem";
 import SidebarDeleteControls from "./SidebarDeleteControls";
 import { cn } from "@/app/lib/cn";
-import { useChatStore,removeSessions } from "@/app/stores/chat";
+import { useChatStore, removeSessions } from "@/app/stores/chat";
 
-type Props={
+type Props = {
   currentSessionId: string;
 };
 
 export default function ChatSessionsSidebar({ currentSessionId }: Props) {
-  const [isDeleteMode,setIsDeleteMode]=useState(false);
-  const [selectedIds,setSelectedIds]=useState<Set<string>>(new Set());
-  const [isDeleting,setIsDeleting]=useState(false);
+  const [isDeleteMode, setIsDeleteMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [isDeleting, setIsDeleting] = useState(false);
 
-  const chatSessions=useChatStore((s) => s.chatSessions);
+  const chatSessions = useChatStore((s) => s.chatSessions);
 
-  const router=useRouter();
+  const router = useRouter();
 
   function toggleSelect(id: string) {
     setSelectedIds((prev) => {
-      const next=new Set(prev);
-      if(next.has(id)) {
+      const next = new Set(prev);
+      if (next.has(id)) {
         next.delete(id);
       } else {
         next.add(id);
@@ -44,20 +44,20 @@ export default function ChatSessionsSidebar({ currentSessionId }: Props) {
   }
 
   async function deleteSelected() {
-    if(selectedIds.size===0) return;
+    if (selectedIds.size === 0) return;
 
     setIsDeleting(true);
     try {
-      const res=await fetch("/api/chat/chat-sessions",{
+      const res = await fetch("/api/chat/chat-sessions", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ids: Array.from(selectedIds) }),
       });
-      if(res.ok) {
+      if (res.ok) {
         removeSessions(selectedIds);
         cancelDeleteMode();
 
-        if(currentSessionId&&selectedIds.has(currentSessionId)) {
+        if (currentSessionId && selectedIds.has(currentSessionId)) {
           router.push(`/chat/${crypto.randomUUID()}`);
         }
       }
@@ -78,7 +78,7 @@ export default function ChatSessionsSidebar({ currentSessionId }: Props) {
             "transition-colors duration-150",
             isDeleteMode
               ? "opacity-50 cursor-not-allowed"
-              :"cursor-pointer hover:bg-surface"
+              : "cursor-pointer hover:bg-[var(--bg-surface)]",
           )}
         >
           <LuPencil size={13} />
@@ -96,17 +96,17 @@ export default function ChatSessionsSidebar({ currentSessionId }: Props) {
       </div>
 
       <div className="relative flex-1 overflow-y-auto px-2 pb-3">
-        {chatSessions==null? (
+        {chatSessions == null ? (
           <ChatSessionsSidebarLoader />
-        ):(
+        ) : (
           <AnimatePresence initial={false} mode="popLayout">
-            {chatSessions.length===0? (
+            {chatSessions.length === 0 ? (
               <PresenceFade key="empty">
                 <p className="text-xs text-muted text-center mt-8 px-3">
                   No chats yet. Your conversations will appear here.
                 </p>
               </PresenceFade>
-            ):(
+            ) : (
               <PresenceFade key="list">
                 <ul>
                   <AnimatePresence initial={false}>
@@ -114,7 +114,7 @@ export default function ChatSessionsSidebar({ currentSessionId }: Props) {
                       <ChatSessionRow key={s.id}>
                         <ChatSessionItem
                           chatSession={s}
-                          isActive={s.id===currentSessionId}
+                          isActive={s.id === currentSessionId}
                           isDeleteMode={isDeleteMode}
                           isSelected={selectedIds.has(s.id)}
                           onToggleSelect={() => toggleSelect(s.id)}

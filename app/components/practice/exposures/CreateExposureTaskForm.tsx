@@ -150,7 +150,7 @@ export default function CreateExposureTaskForm({
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <p role="alert" className="pb-2 text-xs text-danger">
+              <p role="alert" className="pb-2 text-xs text-warning-text">
                 {error}
               </p>
             </motion.div>
@@ -163,7 +163,7 @@ export default function CreateExposureTaskForm({
             onClick={() => {
               if (!savingRef.current) onCancel();
             }}
-            className="min-h-10 cursor-pointer rounded-lg px-4 text-xs text-muted transition-colors duration-fast hover:bg-surface hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-10 cursor-pointer rounded-lg px-4 text-xs text-muted transition-colors duration-fast hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -20,7 +21,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "CalmLoop — reflection and practice",
-  description: "A space to reflect on OCD and anxiety, map out triggers and explore practice at your own pace.",
+  description:
+    "A space to reflect on OCD and anxiety, map out triggers and explore practice at your own pace.",
 };
 
 export default async function RootLayout({
@@ -48,7 +50,26 @@ export default async function RootLayout({
           <main className="h-[calc(100dvh-3.5rem)]">
             <PageTransition>{children}</PageTransition>
           </main>
-          <Toaster richColors position="top-center" />
+          <Toaster
+            richColors
+            position="top-center"
+            style={
+              {
+                "--normal-bg": "var(--bg-card)",
+                "--normal-border": "var(--border-subtle)",
+                "--normal-text": "var(--text-primary)",
+                "--error-bg": "var(--warning-bg)",
+                "--error-border": "var(--warning-border)",
+                "--error-text": "var(--warning-text)",
+                "--success-bg": "var(--bg-card)",
+                "--success-border": "var(--border-subtle)",
+                "--success-text": "var(--text-primary)",
+                "--info-bg": "var(--bg-card)",
+                "--info-border": "var(--border-subtle)",
+                "--info-text": "var(--text-primary)",
+              } as CSSProperties
+            }
+          />
         </ThemeProvider>
       </body>
     </html>

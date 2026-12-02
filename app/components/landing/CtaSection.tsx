@@ -10,7 +10,8 @@ export default function CtaSection() {
         </h2>
 
         <p className="mt-4 text-muted text-base max-w-xl mx-auto">
-          You can write a short entry or explore the practice tools. There is no need to do everything at once.
+          You can write a short entry or explore the practice tools. There is no
+          need to do everything at once.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -22,7 +23,7 @@ export default function CtaSection() {
           </a>
           <a
             href="/login"
-            className="border border-subtle hover:bg-surface px-8 py-3 rounded-lg text-sm font-semibold text-primary transition-colors"
+            className="border border-subtle hover:bg-[var(--bg-surface)] px-8 py-3 rounded-lg text-sm font-semibold text-primary transition-colors"
           >
             Sign in
           </a>

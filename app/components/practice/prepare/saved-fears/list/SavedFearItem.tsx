@@ -43,7 +43,7 @@ export default function SavedFearItem({
           type="button"
           aria-haspopup="dialog"
           onClick={onOpen}
-          className="cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium text-accent transition-opacity duration-fast hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium text-accent transition-colors duration-fast hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           View
         </button>
@@ -55,7 +55,7 @@ export default function SavedFearItem({
           aria-label={
             isDeleting ? `Deleting ${fear.name}` : `Delete ${fear.name}`
           }
-          className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors duration-fast hover:bg-danger/10 hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors duration-fast hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isDeleting ? <LoadingSpinner size={14} /> : <LuTrash2 size={14} />}
         </button>

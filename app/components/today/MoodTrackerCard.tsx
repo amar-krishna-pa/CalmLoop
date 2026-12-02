@@ -37,7 +37,7 @@ export default function MoodTrackerCard() {
             className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors duration-150 cursor-pointer ${
               selected === i
                 ? "bg-accent/10 border border-accent/30"
-                : "hover:bg-surface"
+                : "hover:bg-[var(--bg-surface)]"
             }`}
           >
             <span className="text-xl">{m.emoji}</span>
@@ -47,11 +47,19 @@ export default function MoodTrackerCard() {
       </div>
 
       <div>
-        <p className="text-xs text-muted mb-2">Example week. Mood selections are not saved yet.</p>
+        <p className="text-xs text-muted mb-2">
+          Example week. Mood selections are not saved yet.
+        </p>
         <div className="flex items-end gap-1.5 h-10">
           {RECENT.map((r) => (
-            <div key={r.day} className="flex-1 flex flex-col items-center gap-1">
-              <div className="w-full bg-surface rounded-sm relative" style={{ height: 32 }}>
+            <div
+              key={r.day}
+              className="flex-1 flex flex-col items-center gap-1"
+            >
+              <div
+                className="w-full bg-surface rounded-sm relative"
+                style={{ height: 32 }}
+              >
                 {r.mood != null && (
                   <div
                     className="absolute bottom-0 w-full bg-accent/60 rounded-sm transition-all duration-500"

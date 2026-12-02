@@ -36,7 +36,7 @@ export default function ExtractedFearEditor({
   const [isThemeEditorExpanded, setIsThemeEditorExpanded] = useState(false);
 
   return (
-    <section className="rounded-xl bg-modal-section/70 p-1">
+    <section className="rounded-xl bg-modal-section/70 p-5">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5 text-xs font-medium text-primary">
           <div className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export default function ExtractedFearEditor({
                 type="button"
                 onClick={onRemove}
                 aria-label={`Remove ${fear.name}`}
-                className="icon-btn ml-auto shrink-0 cursor-pointer hover:border-danger hover:text-danger"
+                className="icon-btn ml-auto shrink-0 cursor-pointer"
               >
                 <LuTrash2 size={14} />
               </button>
@@ -83,7 +83,7 @@ export default function ExtractedFearEditor({
                 <button
                   type="button"
                   onClick={() => onChange({ fear: { ...fear, fearId: null } })}
-                  className="flex min-h-5 items-center text-left text-2xs font-medium text-accent cursor-pointer transition-opacity duration-fast hover:opacity-80"
+                  className="flex min-h-5 items-center text-left text-2xs font-medium text-accent cursor-pointer transition-colors duration-fast hover:bg-[var(--bg-surface)]"
                 >
                   Save as a new fear instead
                 </button>

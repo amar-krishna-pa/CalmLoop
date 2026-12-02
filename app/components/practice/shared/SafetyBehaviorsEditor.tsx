@@ -98,7 +98,7 @@ export default function SafetyBehaviorsEditor({ behaviors, onChange }: Props) {
                         type="button"
                         onClick={() => removeBehavior({ id: behavior.id })}
                         aria-label={`Remove safety behavior ${behaviorIndex + 1}`}
-                        className="icon-btn h-auto w-10 shrink-0 self-stretch cursor-pointer hover:border-danger hover:text-danger"
+                        className="icon-btn h-auto w-10 shrink-0 self-stretch cursor-pointer"
                       >
                         <LuTrash2 size={14} />
                       </button>
