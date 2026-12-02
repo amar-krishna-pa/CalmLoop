@@ -60,7 +60,6 @@ export async function PATCH(
     .set({
       evidence: parsed.data.evidence,
       behaviors: parsed.data.behaviors,
-      initialSuds: parsed.data.initialSuds,
     })
     .where(
       and(
@@ -73,7 +72,6 @@ export async function PATCH(
       id: fearOccurrences.id,
       evidence: fearOccurrences.evidence,
       behaviors: fearOccurrences.behaviors,
-      initialSuds: fearOccurrences.initialSuds,
       createdAt: fearOccurrences.createdAt,
     });
 

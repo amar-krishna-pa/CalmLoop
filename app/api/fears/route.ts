@@ -9,7 +9,10 @@ import { maybeUpdateStreak } from "@/app/services/streak/maybe-update-streak";
 export async function GET() {
   const session = await checkSession();
   if (!session) {
-    return Response.json({ error: "Please sign in to continue." }, { status: 401 });
+    return Response.json(
+      { error: "Please sign in to continue." },
+      { status: 401 },
+    );
   }
 
   const savedFears = await db
@@ -28,7 +31,10 @@ export async function GET() {
 export async function POST(request: Request) {
   const session = await checkSession();
   if (!session) {
-    return Response.json({ error: "Please sign in to continue." }, { status: 401 });
+    return Response.json(
+      { error: "Please sign in to continue." },
+      { status: 401 },
+    );
   }
 
   const userId = session.user.id;
@@ -37,14 +43,20 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "We couldn’t read this request. You can try again." }, { status: 400 });
+    return Response.json(
+      { error: "We couldn’t read this request. You can try again." },
+      { status: 400 },
+    );
   }
 
   const parsed = SaveFearsSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json(
-      { error: "We couldn’t use these details. Please review your entry.", details: parsed.error.flatten() },
-      { status: 400 }
+      {
+        error: "We couldn’t use these details. Please review your entry.",
+        details: parsed.error.flatten(),
+      },
+      { status: 400 },
     );
   }
 
@@ -58,7 +70,10 @@ export async function POST(request: Request) {
         .where(and(eq(fears.id, fear.fearId), eq(fears.userId, userId)));
 
       if (!matchedFear) {
-        return Response.json({ error: "This fear isn’t available." }, { status: 404 });
+        return Response.json(
+          { error: "This fear isn’t available." },
+          { status: 404 },
+        );
       }
 
       await db.insert(fearOccurrences).values({
@@ -66,7 +81,6 @@ export async function POST(request: Request) {
         fearId: matchedFear.id,
         evidence: fear.occurrence.evidence,
         behaviors: fear.occurrence.behaviors,
-        initialSuds: fear.occurrence.initialSuds,
       });
 
       saved.push({ fearId: matchedFear.id, name: matchedFear.name });
@@ -87,7 +101,6 @@ export async function POST(request: Request) {
       fearId: created.id,
       evidence: fear.occurrence.evidence,
       behaviors: fear.occurrence.behaviors,
-      initialSuds: fear.occurrence.initialSuds,
     });
 
     saved.push({ fearId: created.id, name: created.name });

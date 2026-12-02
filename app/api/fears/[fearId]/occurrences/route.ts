@@ -33,7 +33,6 @@ export async function GET(
       id: fearOccurrences.id,
       evidence: fearOccurrences.evidence,
       behaviors: fearOccurrences.behaviors,
-      initialSuds: fearOccurrences.initialSuds,
       createdAt: fearOccurrences.createdAt,
     })
     .from(fearOccurrences)

@@ -6,7 +6,6 @@ import { z } from "zod";
 import HorizontalDivider from "@/app/components/common/HorizontalDivider";
 import LoadingSpinner from "@/app/components/loaders/LoadingSpinner";
 import SafetyBehaviorsEditor from "@/app/components/practice/shared/SafetyBehaviorsEditor";
-import SudsDropdown from "@/app/components/practice/shared/SudsDropdown";
 import {
   OccurrenceSchema,
   type Occurrence,
@@ -34,10 +33,8 @@ export default function EditOccurrenceForm({
   onSavingChange,
 }: Props) {
   const evidenceId = useId();
-  const distressId = useId();
 
   const [evidence, setEvidence] = useState(occurrence.evidence);
-  const [initialSuds, setInitialSuds] = useState(occurrence.initialSuds);
   const [behaviors, setBehaviors] = useState<PreviewBehavior[]>(() =>
     occurrence.behaviors.map((value) => ({ id: crypto.randomUUID(), value })),
   );
@@ -47,7 +44,6 @@ export default function EditOccurrenceForm({
 
   const savePayload = UpdateOccurrenceSchema.safeParse({
     evidence,
-    initialSuds,
     behaviors: behaviors.map(({ value }) => value),
   });
 
@@ -126,19 +122,6 @@ export default function EditOccurrenceForm({
             />
           </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={distressId}
-              className="text-xs font-medium text-primary"
-            >
-              Initial distress — how it felt at the time
-            </label>
-            <SudsDropdown
-              id={distressId}
-              value={initialSuds}
-              onChange={({ value }) => setInitialSuds(value)}
-            />
-          </div>
           <SafetyBehaviorsEditor
             behaviors={behaviors}
             onChange={({ behaviors: updated }) => setBehaviors(updated)}

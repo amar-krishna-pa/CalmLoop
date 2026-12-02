@@ -9,7 +9,6 @@ const FearToSave = z.object({
   occurrence: z.object({
     behaviors: z.array(z.string().trim().min(1).max(120)),
     evidence: z.string().trim().min(1).max(2000),
-    initialSuds: z.number().int().min(0).max(10),
   }),
 });
 

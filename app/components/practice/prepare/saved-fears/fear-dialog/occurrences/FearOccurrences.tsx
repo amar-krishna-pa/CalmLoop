@@ -139,13 +139,6 @@ export default function FearOccurrences({
                     {occurrence.evidence}
                   </p>
 
-                  <dl className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted">
-                    <div className="flex gap-1">
-                      <dt>Initial distress:</dt>
-                      <dd>{occurrence.initialSuds}/10</dd>
-                    </div>
-                  </dl>
-
                   <div className="pt-2">
                     <button
                       type="button"

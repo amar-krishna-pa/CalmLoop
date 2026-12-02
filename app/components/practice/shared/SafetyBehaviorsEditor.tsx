@@ -79,9 +79,9 @@ export default function SafetyBehaviorsEditor({ behaviors, onChange }: Props) {
                       opacity: 0,
                       height: 0,
                     }}
-                    className="-mx-0.5 overflow-hidden"
+                    className="-mx-1 overflow-hidden"
                   >
-                    <div className="flex items-center gap-2 px-0.5 pt-0.5 pb-1.5">
+                    <div className="flex items-center gap-2 p-1">
                       <input
                         value={behavior.value}
                         onChange={(event) =>

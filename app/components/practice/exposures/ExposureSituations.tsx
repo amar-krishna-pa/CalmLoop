@@ -147,9 +147,6 @@ export default function ExposureSituations({ fearId, fearName }: Props) {
                               { dateStyle: "medium", timeStyle: "short" },
                             )}
                           </time>
-                          <span>
-                            Distress at the time: {occurrence.initialSuds}/10
-                          </span>
                         </div>
                         <p className="whitespace-pre-wrap wrap-break-words text-sm text-primary">
                           {occurrence.evidence}

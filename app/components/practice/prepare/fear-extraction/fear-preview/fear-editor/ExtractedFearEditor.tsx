@@ -6,7 +6,6 @@ import { LuTrash2 } from "react-icons/lu";
 import { AnimatePresence, motion } from "motion/react";
 
 import SafetyBehaviorsEditor from "@/app/components/practice/shared/SafetyBehaviorsEditor";
-import SudsDropdown from "@/app/components/practice/shared/SudsDropdown";
 import ThemeSelector from "@/app/components/practice/shared/ThemeSelector";
 import type { PreviewFear } from "@/app/types/fears";
 
@@ -32,15 +31,22 @@ export default function ExtractedFearEditor({
   savedFearsError,
   savedFears,
 }: Props) {
-  const situationId = useId();
+  const fearNameId = useId();
   const [isThemeEditorExpanded, setIsThemeEditorExpanded] = useState(false);
 
   return (
     <section className="rounded-xl bg-modal-section/70 p-5">
       <div className="flex flex-col gap-4">
+        <div className="space-y-1.5">
+          <h3 className="text-xs font-medium text-primary">Situation</h3>
+          <p className="text-xs leading-relaxed wrap-break-word whitespace-pre-wrap text-muted">
+            {fear.occurrence.evidence}
+          </p>
+        </div>
+
         <div className="flex flex-col gap-1.5 text-xs font-medium text-primary">
           <div className="flex items-center gap-2">
-            <label htmlFor={situationId}>Fear</label>
+            <label htmlFor={fearNameId}>Fear</label>
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
                 key={fear.fearId ? "matched" : "new"}
@@ -67,7 +73,7 @@ export default function ExtractedFearEditor({
           </div>
 
           <input
-            id={situationId}
+            id={fearNameId}
             value={fear.name}
             onChange={(event) =>
               onChange({ fear: { ...fear, name: event.target.value } })
@@ -137,27 +143,6 @@ export default function ExtractedFearEditor({
             })
           }
         />
-
-        <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={fear.previewId}
-            className="text-xs font-medium text-primary"
-          >
-            How distressing did this exact situation feel?
-          </label>
-          <SudsDropdown
-            id={fear.previewId}
-            value={fear.occurrence.initialSuds}
-            onChange={({ value }) =>
-              onChange({
-                fear: {
-                  ...fear,
-                  occurrence: { ...fear.occurrence, initialSuds: value },
-                },
-              })
-            }
-          />
-        </div>
       </div>
     </section>
   );

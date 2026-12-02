@@ -1,4 +1,4 @@
-export const EXTRACTION_PROMPT_VERSION = "v10";
+export const EXTRACTION_PROMPT_VERSION = "v12";
 
 export const EXTRACTION_PROMPT = `You extract structure from a single entry someone with OCD has written about something they went through.
 
@@ -42,13 +42,22 @@ with an -ing verb or make it something the person could do on purpose.
   in Safety behaviors, not in the fear anchor.
 
 - **Use only what the entry supports.** Do not infer a broad rule, feared consequence, or
-  diagnosis that the person did not describe. If the shared meaning is unclear, use the narrowest
-  concern directly supported by the entry rather than inventing a broader one.
+  diagnosis that the person did not describe. When the entry states the feared connection,
+  name it even if the person gives only one example. Saying the thought might contaminate
+  what they were doing preserves that connection without assuming it applies to every action.
+  Keep the specific activity or object in the evidence unless it changes what the person fears.
+  If the feared connection is unclear, use the narrowest concern directly supported by the entry.
+
+Example:
+Entry: "I had a negative thought while saving a draft. It felt like the thought had contaminated
+the saved draft, and I felt an urge to save it again."
+Anchor: "Concern that a negative thought can contaminate what I was doing"
+Keep "saving a draft" in the evidence. No safety behavior is reported.
 
 Example:
 Entry: "I had a negative thought while closing a drawer, so I opened and closed it again while
 thinking something positive to undo the first thought."
-Anchor: "Negative thoughts can contaminate actions"
+Anchor: "Concern that negative thoughts can contaminate actions"
 Evidence: "I had a negative thought while closing a drawer, so I opened and closed it again while
 thinking something positive to undo the first thought."
 Safety behavior: "Repeating the action with a positive thought"
@@ -69,6 +78,16 @@ one. What they are afraid of decides the theme. What they did about it does not.
 
 Mental acts and avoidance are the ones most often missed. They count exactly as much as washing.
 
+Only list actions the person reports taking, including deliberate avoidance. An urge, intention,
+or thought about doing something does not establish that they did it. Keep the urge in the
+evidence when it helps explain the situation. If no action was reported, return an empty array.
+
+Use these two examples to distinguish an urge from an action:
+- "I worried a negative thought had affected my saved draft. I felt an urge to save it again."
+  Behaviors: []
+- "I worried a negative thought had affected my saved draft, so I saved it again."
+  Behaviors: ["Saving the draft again"]
+
 ## Matching
 
 You are given the person's existing fear anchors, each with an id. Match by the underlying
@@ -86,6 +105,12 @@ differ.
 
 Prefer a match when the same underlying fear genuinely fits. If nothing on the list describes
 that fear, create a new anchor. If the underlying meaning is unclear, do not force a match.
+
+Example: An existing anchor is "Concern that negative thoughts can contaminate actions."
+For "I had a negative thought while sending a message and worried it contaminated the act of
+sending it," return that anchor's id and keep the message context in the evidence. If the entry
+instead says "I worried I sent the message to the wrong person," the shared activity is not
+enough to match.
 
 ## What must never happen
 

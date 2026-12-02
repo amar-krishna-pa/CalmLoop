@@ -18,15 +18,17 @@ const phases: Phase[] = [
     tools: [
       {
         name: "Saved fears",
-        detail: "Keep a list of situations you want to explore. One is enough to begin.",
+        detail:
+          "Keep a list of situations you want to explore. One is enough to begin.",
       },
       {
         name: "Your entry",
-        detail: "Describe what happened and how distressing it felt.",
+        detail: "Describe what happened in your own words.",
       },
       {
         name: "Safety behaviors",
-        detail: "Note actions used to seek certainty or relief, such as repeated checking.",
+        detail:
+          "Note actions used to seek certainty or relief, such as repeated checking.",
       },
     ],
   },
@@ -43,10 +45,6 @@ const phases: Phase[] = [
         name: "Your descriptions",
         detail: "Read what you wrote about each situation.",
       },
-      {
-        name: "Distress ratings",
-        detail: "See how distressing a situation felt on a scale from 0 to 10.",
-      },
     ],
   },
   {
@@ -60,7 +58,8 @@ const phases: Phase[] = [
       },
       {
         name: "Planning for harder days",
-        detail: "Explore an example plan for changes you might notice and support you could use.",
+        detail:
+          "Explore an example plan for changes you might notice and support you could use.",
       },
     ],
   },
@@ -77,7 +76,9 @@ export default function PracticeSection() {
           Three spaces to explore
         </h2>
         <p className="mt-4 text-muted text-base">
-          In <strong>Practice</strong>, you can map out situations, view saved entries and explore support plans. You can move between these spaces as needed.
+          In <strong>Practice</strong>, you can map out situations, view saved
+          entries and explore support plans. You can move between these spaces
+          as needed.
         </p>
       </div>
 
@@ -97,7 +98,9 @@ export default function PracticeSection() {
                 <li key={toolName} className="flex gap-3 items-start">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0 mt-1.5" />
                   <div>
-                    <p className="text-sm font-semibold text-primary">{toolName}</p>
+                    <p className="text-sm font-semibold text-primary">
+                      {toolName}
+                    </p>
                     <p className="text-xs text-muted mt-0.5">{detail}</p>
                   </div>
                 </li>

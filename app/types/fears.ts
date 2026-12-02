@@ -17,7 +17,4 @@ export type ExtractedFearPreview = {
 
 export type PreviewFear = ExtractedFearPreview & {
   previewId: string;
-  occurrence: ExtractedFearPreview["occurrence"] & {
-    initialSuds: number | null;
-  };
 };

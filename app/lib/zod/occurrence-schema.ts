@@ -4,7 +4,6 @@ export const OccurrenceSchema = z.object({
   id: z.string().uuid(),
   evidence: z.string(),
   behaviors: z.array(z.string()),
-  initialSuds: z.number().int().min(0).max(10),
   createdAt: z.iso.datetime(),
 });
 

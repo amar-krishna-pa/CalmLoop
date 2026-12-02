@@ -170,8 +170,6 @@ export const fearOccurrences = pgTable(
       .references(() => fears.id, { onDelete: "cascade" }),
     evidence: text("evidence").notNull(),
     behaviors: text("behaviors").array().notNull().default([]),
-    // Set by the person in the save preview, never by extraction.
-    initialSuds: integer("initial_suds").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
       .defaultNow()
