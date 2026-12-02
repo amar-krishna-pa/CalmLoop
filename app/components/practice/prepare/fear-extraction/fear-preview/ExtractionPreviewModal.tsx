@@ -102,7 +102,7 @@ export default function ExtractionPreviewModal({
   return (
     <Modal
       title="Review your entry"
-      description="You can edit anything before saving."
+      description="Review the suggestions before saving."
       onClose={onDiscard}
       size="large"
     >

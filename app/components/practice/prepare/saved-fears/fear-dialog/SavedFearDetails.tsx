@@ -32,7 +32,7 @@ export default function SavedFearDetails({
             aria-label="Edit fear"
             aria-haspopup="dialog"
             onClick={onEdit}
-            className="-my-2 w-8 shrink-0 cursor-pointer rounded-lg py-2 text-center text-sm font-medium text-accent transition-colors duration-fast hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="-my-2 w-8 shrink-0 cursor-pointer rounded-lg py-2 text-center text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Edit
           </button>

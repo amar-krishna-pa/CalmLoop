@@ -41,8 +41,8 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
         if (view !== "details") setView("details");
         else onClose();
       }}
-      size="large"
-      fixedHeight="compact"
+      size="wide"
+      fixedHeight
     >
       <div className="relative flex min-h-0 flex-1 flex-col">
         <AnimatePresence initial={false} mode="popLayout">

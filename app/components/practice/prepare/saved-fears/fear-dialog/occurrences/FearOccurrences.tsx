@@ -9,6 +9,7 @@ import {
   type Occurrence,
 } from "@/app/lib/zod/occurrence-schema";
 import FearOccurrencesLoader from "@/app/components/loaders/FearOccurrencesLoader";
+import { cn } from "@/app/lib/cn";
 
 const OccurrencesSchema = z.object({ occurrences: z.array(OccurrenceSchema) });
 
@@ -128,7 +129,7 @@ export default function FearOccurrences({
                         type="button"
                         onClick={() => onEdit({ occurrence })}
                         aria-label="Edit entry"
-                        className="cursor-pointer rounded-lg py-1 text-sm font-medium text-accent transition-colors duration-fast hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="cursor-pointer rounded-lg py-1 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         Edit
                       </button>
@@ -153,7 +154,10 @@ export default function FearOccurrences({
                           current === occurrence.id ? null : occurrence.id,
                         )
                       }
-                      className="cursor-pointer rounded-lg py-1 text-xs font-medium text-accent transition-colors duration-fast hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className={cn(
+                        "cursor-pointer rounded-lg text-xs font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                        behaviors.length ? "block" : "hidden",
+                      )}
                     >
                       {areBehaviorsExpanded
                         ? "Hide safety behaviors"
