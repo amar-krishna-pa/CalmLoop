@@ -10,11 +10,17 @@ export default function Home() {
   return (
     <div className="min-h-screen text-primary overflow-x-hidden relative flex flex-col">
       <HeroSection />
+
       <ChatDemoSection />
+
       <StatsSection />
+
       <FeaturesSection />
+
       <FaqSection />
+
       <CtaSection />
+      
       <FooterSection />
     </div>
   );

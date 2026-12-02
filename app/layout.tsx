@@ -41,6 +41,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Header
+            isAuthenticated={!!session}
             userName={session?.user?.name ?? null}
             privacyScreenVisible={privacyScreenVisible}
           />

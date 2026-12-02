@@ -10,6 +10,7 @@ import NavItem from "./NavItem";
 import PrivacyScreen from "./PrivacyScreen";
 
 type HeaderProps = {
+  isAuthenticated: boolean;
   userName?: string | null;
   privacyScreenVisible?: boolean;
 };
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Header({
+  isAuthenticated,
   userName,
   privacyScreenVisible = false,
 }: HeaderProps) {
@@ -36,13 +38,13 @@ export default function Header({
     <header className="sticky top-0 z-50 w-full px-4 sm:px-6 h-14 flex items-center justify-between bg-surface/80 backdrop-blur-md border-b border-subtle">
       <div className="flex items-center h-full">
         <Link
-          href="/today"
+          href={isAuthenticated ? '/today' : '/'}
           className="text-brand font-semibold tracking-tight text-accent mr-4 px-1"
         >
           CalmLoop
         </Link>
 
-        {userName && (
+        {isAuthenticated && (
           <nav
             aria-label="Main navigation"
             className="hidden sm:flex items-center h-full"
@@ -64,7 +66,7 @@ export default function Header({
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
-        {userName && (
+        {isAuthenticated && (
           <PrivacyScreen initiallyVisible={privacyScreenVisible} />
         )}
 
@@ -78,8 +80,8 @@ export default function Header({
           </button>
         )}
 
-        {userName ? (
-          <ProfileDropdown userName={userName} />
+        {isAuthenticated ? (
+          <ProfileDropdown userName={userName || "Account"} />
         ) : (
           <Link href="/login" className="btn-accent">
             Sign in
