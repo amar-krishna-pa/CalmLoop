@@ -27,7 +27,7 @@ export default function Header({
   privacyScreenVisible = false,
 }: HeaderProps) {
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -70,11 +70,11 @@ export default function Header({
 
         {mounted && (
           <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
             className="icon-btn cursor-pointer"
           >
-            {theme === "dark" ? <GoSun size={15} /> : <GoMoon size={15} />}
+            {resolvedTheme === "dark" ? <GoSun size={15} /> : <GoMoon size={15} />}
           </button>
         )}
 
