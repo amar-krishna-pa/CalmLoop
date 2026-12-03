@@ -12,6 +12,7 @@ type Props = {
   value: number | null;
   onChange: ({ value }: { value: number }) => void;
   disabled?: boolean;
+  scale?: "distress" | "difficulty";
   "aria-invalid"?: boolean;
   "aria-describedby"?: string;
 };
@@ -26,9 +27,19 @@ type MenuPosition = {
   bottom?: number;
 };
 
-function getOptionLabel({ value }: { value: number }) {
-  if (value === 0) return "0 — No distress";
-  if (value === 10) return "10 — Very intense distress";
+function getOptionLabel({
+  value,
+  scale,
+}: {
+  value: number;
+  scale: NonNullable<Props["scale"]>;
+}) {
+  if (value === 0)
+    return scale === "difficulty" ? "0 — Not challenging" : "0 — No distress";
+  if (value === 10)
+    return scale === "difficulty"
+      ? "10 — Very challenging"
+      : "10 — Very intense distress";
   return String(value);
 }
 
@@ -37,6 +48,7 @@ export default function SudsDropdown({
   value,
   onChange,
   disabled = false,
+  scale = "distress",
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
 }: Props) {
@@ -114,7 +126,11 @@ export default function SudsDropdown({
             <div
               id={`${id}-options`}
               role="listbox"
-              aria-label="Distress rating"
+              aria-label={
+                scale === "difficulty"
+                  ? "Expected difficulty"
+                  : "Distress rating"
+              }
             >
               {SUDS_OPTIONS.map((option) => (
                 <button
@@ -135,7 +151,7 @@ export default function SudsDropdown({
                       : "text-primary hover:bg-accent/10",
                   )}
                 >
-                  <span>{getOptionLabel({ value: option })}</span>
+                  <span>{getOptionLabel({ value: option, scale })}</span>
                   {option === value && (
                     <LuCheck size={15} className="shrink-0" />
                   )}
@@ -164,7 +180,9 @@ export default function SudsDropdown({
         className="input-base flex cursor-pointer items-center justify-between gap-2 border-subtle/60 bg-modal/70 text-left"
       >
         <span className={value === null ? "text-muted" : undefined}>
-          {value === null ? "Choose a rating" : getOptionLabel({ value })}
+          {value === null
+            ? "Choose a rating"
+            : getOptionLabel({ value, scale })}
         </span>
 
         <LuChevronDown

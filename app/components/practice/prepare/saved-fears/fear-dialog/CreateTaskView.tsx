@@ -1,5 +1,6 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import HorizontalDivider from "@/app/components/common/HorizontalDivider";
+import SudsDropdown from "@/app/components/practice/shared/SudsDropdown";
 import type { Occurrence } from "@/app/lib/zod/occurrence-schema";
 
 type Props = {
@@ -9,6 +10,11 @@ type Props = {
 
 export default function CreateTaskView({ occurrence, onCancel }: Props) {
   const actionId = useId();
+  const difficultyId = useId();
+
+  const [expectedDifficulty, setExpectedDifficulty] = useState<number | null>(
+    null,
+  );
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
@@ -29,12 +35,35 @@ export default function CreateTaskView({ occurrence, onCancel }: Props) {
           >
             What will you practice?
           </label>
+          <p id={`${actionId}-help`} className="text-xs text-muted">
+            Describe what you plan to do and any compulsion you want to resist.
+          </p>
           <textarea
             id={actionId}
+            aria-describedby={`${actionId}-help`}
             required
             rows={2}
             maxLength={2000}
             className="input-base min-h-20 resize-y"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor={difficultyId}
+            className="text-xs font-medium text-primary"
+          >
+            How challenging do you expect this task to feel?
+          </label>
+          <p id={`${difficultyId}-help`} className="text-xs text-muted">
+            Choose a rating from 0 to 10. A rough estimate is enough.
+          </p>
+          <SudsDropdown
+            id={difficultyId}
+            scale="difficulty"
+            value={expectedDifficulty}
+            onChange={({ value }) => setExpectedDifficulty(value)}
+            aria-describedby={`${difficultyId}-help`}
           />
         </div>
       </div>
