@@ -15,7 +15,7 @@ export const CreateExposureTaskSchema = z.strictObject({
   ),
   expectedSuds: z
     .number()
-    .int("Expected distress must be a whole number from 0 to 10.")
-    .min(0, "Expected distress must be from 0 to 10.")
-    .max(10, "Expected distress must be from 0 to 10."),
+    .int("Expected distress must be a whole number from 1 to 10.")
+    .min(1, "Expected distress must be from 1 to 10.")
+    .max(10, "Expected distress must be from 1 to 10."),
 });

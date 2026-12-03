@@ -14,7 +14,7 @@ import type { PracticeAttempt } from "@/app/lib/zod/practice-attempt-schema";
 
 type Props = { attempts: PracticeAttempt[] };
 
-const RATINGS = [0, 2, 4, 6, 8, 10];
+const RATINGS = [1, 2, 4, 6, 8, 10];
 
 export default function PracticeHistoryGraph({ attempts }: Props) {
   const chartId = useId();
@@ -26,6 +26,7 @@ export default function PracticeHistoryGraph({ attempts }: Props) {
     ...attempt,
     completedAt: new Date(attempt.completedAt).getTime(),
   }));
+  const hasLegacyZero = points.some((point) => point.suds === 0);
   const timestamps = points.map((point) => point.completedAt);
   const firstTime = Math.min(...timestamps);
   const lastTime = Math.max(...timestamps);
@@ -43,7 +44,7 @@ export default function PracticeHistoryGraph({ attempts }: Props) {
       </figcaption>
 
       <p id={`${chartId}-description`} className="sr-only">
-        Each point represents a saved practice attempt on a 0–10 distress scale.
+        Each point shows the distress rating for a saved practice attempt.
         Completion time runs from left to right. Exact ratings and times appear
         in the practice history.
       </p>
@@ -88,8 +89,8 @@ export default function PracticeHistoryGraph({ attempts }: Props) {
           />
 
           <YAxis
-            domain={[0, 10]}
-            ticks={RATINGS}
+            domain={[hasLegacyZero ? 0 : 1, 10]}
+            ticks={hasLegacyZero ? [0, ...RATINGS.slice(1)] : RATINGS}
             padding={{ top: 8, bottom: 8 }}
             allowDecimals={false}
             axisLine={false}

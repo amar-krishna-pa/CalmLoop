@@ -48,7 +48,7 @@ export default function RecordPracticeForm({
     const parsed = CreatePracticeAttemptSchema.safeParse({ suds });
     setError(null);
     if (!parsed.success) {
-      setValidation("Choose after-practice distress from 0 to 10.");
+      setValidation("Choose after-practice distress from 1 to 10.");
       return;
     }
 
@@ -73,7 +73,7 @@ export default function RecordPracticeForm({
             : response.status === 404
               ? "This task isn’t available. You can choose another task."
               : response.status === 400
-                ? "We couldn’t use this rating. Choose a rating from 0 to 10 and try again."
+                ? "We couldn’t use this rating. Choose a rating from 1 to 10 and try again."
                 : "We couldn’t save your practice. You can try again.",
         );
         return;
@@ -122,8 +122,8 @@ export default function RecordPracticeForm({
             After-practice distress
           </label>
           <p id={`${ratingId}-help`} className="text-xs text-muted">
-            How distressing did it feel after practice? 0 means no distress; 10
-            means very intense distress.
+            How distressing did it feel after practice? 1 means mild distress
+            and 10 means very intense distress.
           </p>
 
           <SudsDropdown

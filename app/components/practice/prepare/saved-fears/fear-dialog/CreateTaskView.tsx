@@ -1,6 +1,8 @@
 import { useId, useState } from "react";
 import HorizontalDivider from "@/app/components/common/HorizontalDivider";
 import SudsDropdown from "@/app/components/practice/shared/SudsDropdown";
+import { cn } from "@/app/lib/cn";
+import { CreateExposureTaskSchema } from "@/app/lib/zod/create-exposure-task-schema";
 import type { Occurrence } from "@/app/lib/zod/occurrence-schema";
 
 type Props = {
@@ -10,11 +12,24 @@ type Props = {
 
 export default function CreateTaskView({ occurrence, onCancel }: Props) {
   const actionId = useId();
-  const difficultyId = useId();
+  const distressId = useId();
 
-  const [expectedDifficulty, setExpectedDifficulty] = useState<number | null>(
-    null,
-  );
+  const [action, setAction] = useState("");
+  const [expectedSuds, setExpectedSuds] = useState<number | null>(null);
+  const [hasLeftAction, setHasLeftAction] = useState(false);
+  const [hasLeftDistress, setHasLeftDistress] = useState(false);
+
+  const actionResult = CreateExposureTaskSchema.shape.action.safeParse(action);
+  const distressResult =
+    CreateExposureTaskSchema.shape.expectedSuds.safeParse(expectedSuds);
+  const actionError =
+    hasLeftAction && !actionResult.success
+      ? actionResult.error.issues[0]?.message
+      : undefined;
+  const distressError =
+    hasLeftDistress && !distressResult.success
+      ? "Choose an expected distress rating from 1 to 10."
+      : undefined;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
@@ -35,35 +50,71 @@ export default function CreateTaskView({ occurrence, onCancel }: Props) {
           >
             What will you practice?
           </label>
-          <p id={`${actionId}-help`} className="text-xs text-muted">
-            Describe what you plan to do and any compulsion you want to resist.
+          <p
+            id={`${actionId}-help`}
+            aria-live="polite"
+            className={cn(
+              "text-xs",
+              actionError ? "text-warning-text" : "text-muted",
+            )}
+          >
+            {actionError ??
+              "Describe what you plan to do and any compulsion you want to resist."}
           </p>
           <textarea
             id={actionId}
             aria-describedby={`${actionId}-help`}
+            aria-invalid={Boolean(actionError)}
             required
             rows={2}
             maxLength={2000}
-            className="input-base min-h-20 resize-y"
+            value={action}
+            onChange={(event) => setAction(event.target.value)}
+            onBlur={() => setHasLeftAction(true)}
+            className={cn(
+              "input-base min-h-20 resize-y",
+              actionError && "border-warning-border",
+            )}
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div
+          className="space-y-1.5"
+          onBlur={(event) => {
+            const next = event.relatedTarget;
+            const options = document.getElementById(`${distressId}-options`);
+            if (
+              next instanceof Node &&
+              (event.currentTarget.contains(next) || options?.contains(next))
+            ) {
+              return;
+            }
+            setHasLeftDistress(true);
+          }}
+        >
           <label
-            htmlFor={difficultyId}
+            htmlFor={distressId}
             className="text-xs font-medium text-primary"
           >
-            How challenging do you expect this task to feel?
+            How distressing do you expect this task to feel?
           </label>
-          <p id={`${difficultyId}-help`} className="text-xs text-muted">
-            Choose a rating from 0 to 10. A rough estimate is enough.
+          <p
+            id={`${distressId}-help`}
+            aria-live="polite"
+            className={cn(
+              "text-xs",
+              distressError ? "text-warning-text" : "text-muted",
+            )}
+          >
+            {distressError ??
+              "Choose a rating from 1 to 10. A rough estimate is enough."}
           </p>
           <SudsDropdown
-            id={difficultyId}
-            scale="difficulty"
-            value={expectedDifficulty}
-            onChange={({ value }) => setExpectedDifficulty(value)}
-            aria-describedby={`${difficultyId}-help`}
+            id={distressId}
+            value={expectedSuds}
+            onChange={({ value }) => setExpectedSuds(value)}
+            aria-invalid={Boolean(distressError)}
+            aria-describedby={`${distressId}-help`}
           />
         </div>
       </div>

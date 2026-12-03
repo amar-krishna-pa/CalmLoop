@@ -108,8 +108,8 @@ export default function ExposureTaskFields({
           Expected distress
         </label>
         <p id={`${formId}-distress-help`} className="text-xs text-muted">
-          How distressing do you expect this task to feel? 0 means no distress;
-          10 means very intense distress.
+          How distressing do you expect this task to feel? 1 means mild distress
+          and 10 means very intense distress.
         </p>
         <SudsDropdown
           id={`${formId}-distress`}

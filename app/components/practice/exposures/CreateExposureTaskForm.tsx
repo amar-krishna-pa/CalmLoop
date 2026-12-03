@@ -58,7 +58,7 @@ export default function CreateExposureTaskForm({
         ...errors,
         expectedSuds:
           expectedSuds === null
-            ? ["Choose expected distress from 0 to 10."]
+            ? ["Choose expected distress from 1 to 10."]
             : errors.expectedSuds,
       });
       return;

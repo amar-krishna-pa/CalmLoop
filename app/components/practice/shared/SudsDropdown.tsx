@@ -12,12 +12,11 @@ type Props = {
   value: number | null;
   onChange: ({ value }: { value: number }) => void;
   disabled?: boolean;
-  scale?: "distress" | "difficulty";
   "aria-invalid"?: boolean;
   "aria-describedby"?: string;
 };
 
-const SUDS_OPTIONS = Array.from({ length: 11 }, (_, value) => value);
+const SUDS_OPTIONS = Array.from({ length: 10 }, (_, i) => i + 1);
 const PANEL_MAX_HEIGHT = 256;
 
 type MenuPosition = {
@@ -27,19 +26,9 @@ type MenuPosition = {
   bottom?: number;
 };
 
-function getOptionLabel({
-  value,
-  scale,
-}: {
-  value: number;
-  scale: NonNullable<Props["scale"]>;
-}) {
-  if (value === 0)
-    return scale === "difficulty" ? "0 — Not challenging" : "0 — No distress";
-  if (value === 10)
-    return scale === "difficulty"
-      ? "10 — Very challenging"
-      : "10 — Very intense distress";
+function getOptionLabel({ value }: { value: number }) {
+  if (value === 1) return "1 — Mild distress";
+  if (value === 10) return "10 — Very intense distress";
   return String(value);
 }
 
@@ -48,7 +37,6 @@ export default function SudsDropdown({
   value,
   onChange,
   disabled = false,
-  scale = "distress",
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
 }: Props) {
@@ -126,11 +114,7 @@ export default function SudsDropdown({
             <div
               id={`${id}-options`}
               role="listbox"
-              aria-label={
-                scale === "difficulty"
-                  ? "Expected difficulty"
-                  : "Distress rating"
-              }
+              aria-label="Distress rating"
             >
               {SUDS_OPTIONS.map((option) => (
                 <button
@@ -151,7 +135,7 @@ export default function SudsDropdown({
                       : "text-primary hover:bg-accent/10",
                   )}
                 >
-                  <span>{getOptionLabel({ value: option, scale })}</span>
+                  <span>{getOptionLabel({ value: option })}</span>
                   {option === value && (
                     <LuCheck size={15} className="shrink-0" />
                   )}
@@ -180,9 +164,7 @@ export default function SudsDropdown({
         className="input-base flex cursor-pointer items-center justify-between gap-2 border-subtle/60 bg-modal/70 text-left"
       >
         <span className={value === null ? "text-muted" : undefined}>
-          {value === null
-            ? "Choose a rating"
-            : getOptionLabel({ value, scale })}
+          {value === null ? "Choose a rating" : getOptionLabel({ value })}
         </span>
 
         <LuChevronDown
