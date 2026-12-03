@@ -8,14 +8,14 @@ type Theme = (typeof THEMES)[number];
 
 type Props = {
   selectedThemes: Theme[];
-  isExpanded: boolean;
-  toggleExpandedSection: () => void;
+  isExpanded?: boolean;
+  toggleExpandedSection?: () => void;
   onToggle: ({ theme }: { theme: Theme }) => void;
 };
 
 export default function ThemeSelector({
   selectedThemes,
-  isExpanded,
+  isExpanded = true,
   toggleExpandedSection,
   onToggle,
 }: Props) {
@@ -27,21 +27,23 @@ export default function ThemeSelector({
     <fieldset>
       <div className="mb-1.5 flex items-center justify-between gap-3">
         <legend className="text-xs font-medium text-primary">Themes</legend>
-        <button
-          type="button"
-          onClick={toggleExpandedSection}
-          aria-expanded={isExpanded}
-          className="flex cursor-pointer items-center gap-1 text-2xs font-medium text-accent"
-        >
-          <LuChevronDown
-            size={13}
-            className={cn(
-              "transition-transform duration-fast ease-out",
-              isExpanded && "rotate-180",
-            )}
-          />
-          {isExpanded ? "Hide themes" : "Show all themes"}
-        </button>
+        {toggleExpandedSection && (
+          <button
+            type="button"
+            onClick={toggleExpandedSection}
+            aria-expanded={isExpanded}
+            className="flex cursor-pointer items-center gap-1 text-2xs font-medium text-accent"
+          >
+            <LuChevronDown
+              size={13}
+              className={cn(
+                "transition-transform duration-fast ease-out",
+                isExpanded && "rotate-180",
+              )}
+            />
+            {isExpanded ? "Hide themes" : "Show all themes"}
+          </button>
+        )}
       </div>
 
       <div className="relative flex flex-wrap gap-2">

@@ -28,7 +28,6 @@ export default function EditFearForm({
 
   const [name, setName] = useState(fear.name);
   const [themes, setThemes] = useState(fear.themes);
-  const [isThemeEditorExpanded, setIsThemeEditorExpanded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -82,17 +81,17 @@ export default function EditFearForm({
 
   return (
     <form
-      className="flex min-h-0 flex-1 flex-col gap-4"
+      className="flex min-h-0 w-full flex-1 flex-col gap-4"
       aria-busy={isSaving}
       onSubmit={(event) => {
         event.preventDefault();
         void saveFear();
       }}
     >
-      <div className="modal-scrollbar -m-1 min-h-0 flex-1 overflow-y-auto p-1">
+      <div className="modal-scrollbar -m-1 min-h-0 flex-1 overflow-y-auto p-1 [scrollbar-gutter:auto]">
         <fieldset
           disabled={isSaving}
-          className="flex min-w-0 flex-col gap-4 rounded-xl bg-modal-section/70"
+          className="flex min-w-0 flex-col gap-4 rounded-xl bg-modal-section/70 p-4"
         >
           <div className="space-y-1.5">
             <label
@@ -112,10 +111,6 @@ export default function EditFearForm({
 
           <ThemeSelector
             selectedThemes={themes}
-            isExpanded={isThemeEditorExpanded}
-            toggleExpandedSection={() =>
-              setIsThemeEditorExpanded((current) => !current)
-            }
             onToggle={({ theme }) =>
               setThemes((current) =>
                 current.includes(theme)
@@ -157,14 +152,14 @@ export default function EditFearForm({
           </AnimatePresence>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <div className="flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => {
               if (!savingRef.current) onDiscard();
             }}
             disabled={isSaving}
-            className="min-h-11 w-full cursor-pointer rounded-lg border border-transparent px-5 text-compact font-medium text-muted transition-colors duration-fast hover:border-subtle/60 hover:bg-modal-section hover:text-[var(--text-primary)] sm:w-auto"
+            className="min-h-11 cursor-pointer rounded-lg border border-transparent px-5 text-compact font-medium text-muted transition-colors duration-fast hover:border-subtle/60 hover:bg-modal-section hover:text-[var(--text-primary)]"
           >
             Discard
           </button>
@@ -173,7 +168,7 @@ export default function EditFearForm({
             type="submit"
             disabled={isSaving || !savePayload.success}
             aria-label={isSaving ? "Saving fear" : "Save changes"}
-            className="btn-accent flex min-h-11 w-full items-center justify-center px-5 disabled:cursor-not-allowed disabled:opacity-50 sm:w-40 cursor-pointer"
+            className="btn-accent flex min-h-11 items-center justify-center px-5 disabled:cursor-not-allowed disabled:opacity-50 sm:w-40 cursor-pointer"
           >
             {isSaving ? <LoadingSpinner /> : "Save changes"}
           </button>

@@ -118,8 +118,8 @@ export default function FearInputCard({ onSaved }: Props) {
 
           <div className="flex items-center justify-between gap-3 px-1">
             <p id={`${inputId}-ai`} className="text-xs text-muted">
-              We use AI entry and saved fears and themes to suggest matches. You
-              can review and edit suggestions before saving.
+              We use AI to process your entry, saved fears and themes to suggest
+              matches. You can review and edit suggestions before saving.
             </p>
             <button
               type="button"

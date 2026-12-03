@@ -159,14 +159,14 @@ export default function EditOccurrenceForm({
           </AnimatePresence>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <div className="flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => {
               if (!savingRef.current) onDiscard();
             }}
             disabled={isSaving}
-            className="min-h-11 w-full cursor-pointer rounded-lg border border-transparent px-5 text-compact font-medium text-muted transition-colors duration-fast hover:border-subtle/60 hover:bg-modal-section hover:text-[var(--text-primary)] sm:w-auto"
+            className="min-h-11 cursor-pointer rounded-lg border border-transparent px-5 text-compact font-medium text-muted transition-colors duration-fast hover:border-subtle/60 hover:bg-modal-section hover:text-[var(--text-primary)]"
           >
             Discard
           </button>
@@ -175,7 +175,7 @@ export default function EditOccurrenceForm({
             type="submit"
             disabled={isSaving || !savePayload.success}
             aria-label={isSaving ? "Saving entry" : "Save entry"}
-            className="btn-accent flex min-h-11 w-full items-center justify-center px-5 disabled:cursor-not-allowed disabled:opacity-50 sm:w-40 cursor-pointer"
+            className="btn-accent flex min-h-11 items-center justify-center px-5 disabled:cursor-not-allowed disabled:opacity-50 sm:w-40 cursor-pointer"
           >
             {isSaving ? <LoadingSpinner /> : "Save entry"}
           </button>
