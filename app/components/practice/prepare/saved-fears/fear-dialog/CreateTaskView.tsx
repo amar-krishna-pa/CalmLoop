@@ -16,23 +16,41 @@ export default function CreateTaskView({ occurrence, onCancel }: Props) {
 
   const [action, setAction] = useState("");
   const [expectedSuds, setExpectedSuds] = useState<number | null>(null);
-  const [hasLeftAction, setHasLeftAction] = useState(false);
-  const [hasLeftDistress, setHasLeftDistress] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<{
+    action?: string;
+    expectedSuds?: string;
+  }>({});
 
-  const actionResult = CreateExposureTaskSchema.shape.action.safeParse(action);
-  const distressResult =
-    CreateExposureTaskSchema.shape.expectedSuds.safeParse(expectedSuds);
-  const actionError =
-    hasLeftAction && !actionResult.success
-      ? actionResult.error.issues[0]?.message
-      : undefined;
-  const distressError =
-    hasLeftDistress && !distressResult.success
-      ? "Choose an expected distress rating from 1 to 10."
-      : undefined;
+  function validateTask() {
+    const parsed = CreateExposureTaskSchema.safeParse({
+      action,
+      expectedSuds,
+    });
+
+    if (parsed.success) {
+      setFieldErrors({});
+      return;
+    }
+
+    const errors = parsed.error.flatten().fieldErrors;
+    setFieldErrors({
+      action: errors.action?.[0],
+      expectedSuds:
+        expectedSuds === null
+          ? "Choose an expected distress rating from 1 to 10."
+          : errors.expectedSuds?.[0],
+    });
+  }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4">
+    <form
+      noValidate
+      className="flex min-h-0 flex-1 flex-col gap-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        validateTask();
+      }}
+    >
       <div className="modal-scrollbar -m-1 min-h-0 flex-1 space-y-4 overflow-y-auto p-1">
         <section className="space-y-2 rounded-xl bg-modal-section p-4">
           <h3 className="text-xs font-medium text-primary">
@@ -55,43 +73,33 @@ export default function CreateTaskView({ occurrence, onCancel }: Props) {
             aria-live="polite"
             className={cn(
               "text-xs",
-              actionError ? "text-warning-text" : "text-muted",
+              fieldErrors.action ? "text-warning-text" : "text-muted",
             )}
           >
-            {actionError ??
+            {fieldErrors.action ??
               "Describe what you plan to do and any compulsion you want to resist."}
           </p>
+
           <textarea
             id={actionId}
             aria-describedby={`${actionId}-help`}
-            aria-invalid={Boolean(actionError)}
+            aria-invalid={Boolean(fieldErrors.action)}
             required
             rows={2}
             maxLength={2000}
             value={action}
-            onChange={(event) => setAction(event.target.value)}
-            onBlur={() => setHasLeftAction(true)}
+            onChange={(event) => {
+              setAction(event.target.value);
+              setFieldErrors((current) => ({ ...current, action: undefined }));
+            }}
             className={cn(
               "input-base min-h-20 resize-y",
-              actionError && "border-warning-border",
+              fieldErrors.action && "border-warning-border",
             )}
           />
         </div>
 
-        <div
-          className="space-y-1.5"
-          onBlur={(event) => {
-            const next = event.relatedTarget;
-            const options = document.getElementById(`${distressId}-options`);
-            if (
-              next instanceof Node &&
-              (event.currentTarget.contains(next) || options?.contains(next))
-            ) {
-              return;
-            }
-            setHasLeftDistress(true);
-          }}
-        >
+        <div className="space-y-1.5">
           <label
             htmlFor={distressId}
             className="text-xs font-medium text-primary"
@@ -103,17 +111,24 @@ export default function CreateTaskView({ occurrence, onCancel }: Props) {
             aria-live="polite"
             className={cn(
               "text-xs",
-              distressError ? "text-warning-text" : "text-muted",
+              fieldErrors.expectedSuds ? "text-warning-text" : "text-muted",
             )}
           >
-            {distressError ??
+            {fieldErrors.expectedSuds ??
               "Choose a rating from 1 to 10. A rough estimate is enough."}
           </p>
+
           <SudsDropdown
             id={distressId}
             value={expectedSuds}
-            onChange={({ value }) => setExpectedSuds(value)}
-            aria-invalid={Boolean(distressError)}
+            onChange={({ value }) => {
+              setExpectedSuds(value);
+              setFieldErrors((current) => ({
+                ...current,
+                expectedSuds: undefined,
+              }));
+            }}
+            aria-invalid={Boolean(fieldErrors.expectedSuds)}
             aria-describedby={`${distressId}-help`}
           />
         </div>
@@ -130,14 +145,13 @@ export default function CreateTaskView({ occurrence, onCancel }: Props) {
             Cancel
           </button>
           <button
-            type="button"
-            disabled
-            className="btn-accent min-h-11 px-5 disabled:cursor-not-allowed disabled:opacity-50 sm:w-40"
+            type="submit"
+            className="btn-accent min-h-11 cursor-pointer px-5 sm:w-40"
           >
             Save task
           </button>
         </div>
       </div>
-    </div>
+    </form>
   );
 }
