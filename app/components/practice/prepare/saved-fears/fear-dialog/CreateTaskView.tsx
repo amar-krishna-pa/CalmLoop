@@ -23,6 +23,7 @@ export default function CreateTaskView({ occurrence, onCancel }: Props) {
 
   function validateTask() {
     const parsed = CreateExposureTaskSchema.safeParse({
+      occurrenceId: occurrence.id,
       action,
       expectedSuds,
     });

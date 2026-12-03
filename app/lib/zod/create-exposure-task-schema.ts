@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const CreateExposureTaskSchema = z.strictObject({
+  occurrenceId: z.string().uuid(),
   action: z
     .string()
     .trim()

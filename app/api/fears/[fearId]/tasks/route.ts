@@ -3,7 +3,12 @@ import { z } from "zod";
 
 import { checkSession } from "@/app/lib/auth/check-session";
 import { db } from "@/app/lib/db";
-import { erpSessions, exposureTasks, fears } from "@/app/lib/db/schema";
+import {
+  erpSessions,
+  exposureTasks,
+  fearOccurrences,
+  fears,
+} from "@/app/lib/db/schema";
 import { CreateExposureTaskSchema } from "@/app/lib/zod/create-exposure-task-schema";
 import { maybeUpdateStreak } from "@/app/services/streak/maybe-update-streak";
 
@@ -124,11 +129,34 @@ export async function POST(
     );
   }
 
+  const { occurrenceId } = parsed.data;
+  const [occurrence] = await db
+    .select({ id: fearOccurrences.id })
+    .from(fearOccurrences)
+    .where(
+      and(
+        eq(fearOccurrences.id, occurrenceId),
+        eq(fearOccurrences.fearId, fear.id),
+        eq(fearOccurrences.userId, userId),
+      ),
+    );
+
+  if (!occurrence) {
+    return Response.json(
+      {
+        error:
+          "This situation isn’t available. Choose another saved situation.",
+      },
+      { status: 404 },
+    );
+  }
+
   const [task] = await db
     .insert(exposureTasks)
     .values({
       userId,
       fearId: fear.id,
+      occurrenceId,
       action: parsed.data.action,
       expectedSuds: parsed.data.expectedSuds,
     })

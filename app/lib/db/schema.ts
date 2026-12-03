@@ -193,11 +193,10 @@ export const exposureTasks = pgTable(
     fearId: uuid("fear_id")
       .notNull()
       .references(() => fears.id, { onDelete: "cascade" }),
-    action: text("action").notNull(),
-    compulsionsToAvoid: text("compulsions_to_avoid")
-      .array()
+    occurrenceId: uuid("occurrence_id")
       .notNull()
-      .default([]),
+      .references(() => fearOccurrences.id),
+    action: text("action").notNull(),
     expectedSuds: integer("expected_suds").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
@@ -207,6 +206,7 @@ export const exposureTasks = pgTable(
   },
   (table) => [
     index("exposure_tasks_user_fear_idx").on(table.userId, table.fearId),
+    index("exposure_tasks_occurrence_id_idx").on(table.occurrenceId),
     check(
       "exposure_tasks_expected_suds_range",
       sql`${table.expectedSuds} BETWEEN 0 AND 10`,
@@ -308,13 +308,18 @@ export const exposureTaskRelations = relations(
       fields: [exposureTasks.fearId],
       references: [fears.id],
     }),
+    occurrence: one(fearOccurrences, {
+      fields: [exposureTasks.occurrenceId],
+      references: [fearOccurrences.id],
+    }),
     erpSessions: many(erpSessions),
   }),
 );
 
 export const fearOccurrenceRelations = relations(
   fearOccurrences,
-  ({ one }) => ({
+  ({ one, many }) => ({
+    exposureTasks: many(exposureTasks),
     fear: one(fears, {
       fields: [fearOccurrences.fearId],
       references: [fears.id],
