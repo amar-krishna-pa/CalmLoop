@@ -10,7 +10,7 @@ type Props = {
   onCancel: () => void;
 };
 
-export default function CreateTaskView({ occurrence, onCancel }: Props) {
+export default function CreateTaskForm({ occurrence, onCancel }: Props) {
   const actionId = useId();
   const distressId = useId();
 

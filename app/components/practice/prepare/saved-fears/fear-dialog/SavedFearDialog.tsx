@@ -7,7 +7,7 @@ import type { Occurrence } from "@/app/lib/zod/occurrence-schema";
 import Modal from "@/app/components/common/Modal";
 import EditFearForm from "@/app/components/practice/prepare/saved-fears/fear-dialog/EditFearForm";
 import SavedFearDetails from "@/app/components/practice/prepare/saved-fears/fear-dialog/SavedFearDetails";
-import CreateTaskView from "@/app/components/practice/prepare/saved-fears/fear-dialog/CreateTaskView";
+import CreateTaskForm from "@/app/components/practice/prepare/saved-fears/fear-dialog/CreateTaskForm";
 import type { SavedFear } from "@/app/lib/zod/saved-fear-schema";
 
 type Props = {
@@ -77,7 +77,7 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
         );
       case "create-task":
         return (
-          <CreateTaskView occurrence={view.occurrence} onCancel={showDetails} />
+          <CreateTaskForm occurrence={view.occurrence} onCancel={showDetails} />
         );
       case "details":
         return (
