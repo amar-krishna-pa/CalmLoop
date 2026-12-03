@@ -9,6 +9,7 @@ type Props = {
   fear: SavedFear;
   occurrences: Occurrence[] | null;
   onEdit: () => void;
+  onCreateTask: ({ occurrence }: { occurrence: Occurrence }) => void;
   onEditOccurrence: ({ occurrence }: { occurrence: Occurrence }) => void;
   onOccurrencesLoaded: (occurrences: Occurrence[]) => void;
 };
@@ -17,6 +18,7 @@ export default function SavedFearDetails({
   fear,
   occurrences,
   onEdit,
+  onCreateTask,
   onEditOccurrence,
   onOccurrencesLoaded,
 }: Props) {
@@ -64,6 +66,7 @@ export default function SavedFearDetails({
         <FearOccurrences
           fearId={fear.id}
           occurrences={occurrences}
+          onCreateTask={onCreateTask}
           onEdit={onEditOccurrence}
           onOccurrencesLoaded={onOccurrencesLoaded}
         />

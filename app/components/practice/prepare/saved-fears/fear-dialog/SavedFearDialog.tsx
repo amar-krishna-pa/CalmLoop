@@ -7,6 +7,7 @@ import type { Occurrence } from "@/app/lib/zod/occurrence-schema";
 import Modal from "@/app/components/common/Modal";
 import EditFearForm from "@/app/components/practice/prepare/saved-fears/fear-dialog/EditFearForm";
 import SavedFearDetails from "@/app/components/practice/prepare/saved-fears/fear-dialog/SavedFearDetails";
+import CreateTaskView from "@/app/components/practice/prepare/saved-fears/fear-dialog/CreateTaskView";
 import type { SavedFear } from "@/app/lib/zod/saved-fear-schema";
 
 type Props = {
@@ -15,30 +16,92 @@ type Props = {
   onSaved: ({ fear }: { fear: SavedFear }) => void;
 };
 
-export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
-  const [view, setView] = useState<"details" | "edit" | "occurrence">(
-    "details",
-  );
-  const [occurrences, setOccurrences] = useState<Occurrence[] | null>(null);
-  const [editingOccurrence, setEditingOccurrence] = useState<Occurrence | null>(
-    null,
-  );
+type View =
+  | { name: "details" }
+  | { name: "edit" }
+  | { name: "occurrence"; occurrence: Occurrence }
+  | { name: "create-task"; occurrence: Occurrence };
 
+const VIEW_TITLES = {
+  details: "Fear details",
+  edit: "Edit fear",
+  occurrence: "Edit entry",
+  "create-task": "Create task",
+} satisfies Record<View["name"], string>;
+
+export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
+  const [view, setView] = useState<View>({ name: "details" });
+  const [occurrences, setOccurrences] = useState<Occurrence[] | null>(null);
   const savingRef = useRef(false);
+
+  function showDetails() {
+    setView({ name: "details" });
+  }
+
+  function handleSavingChange({ isSaving }: { isSaving: boolean }) {
+    savingRef.current = isSaving;
+  }
+
+  function renderView() {
+    switch (view.name) {
+      case "edit":
+        return (
+          <EditFearForm
+            fear={fear}
+            onDiscard={showDetails}
+            onSavingChange={handleSavingChange}
+            onSaved={({ fear: updated }) => {
+              onSaved({ fear: updated });
+              showDetails();
+            }}
+          />
+        );
+      case "occurrence":
+        return (
+          <EditOccurrenceForm
+            key={view.occurrence.id}
+            fearId={fear.id}
+            occurrence={view.occurrence}
+            onDiscard={showDetails}
+            onSavingChange={handleSavingChange}
+            onSaved={({ occurrence: updated }) => {
+              setOccurrences(
+                (current) =>
+                  current?.map((occurrence) =>
+                    occurrence.id === updated.id ? updated : occurrence,
+                  ) ?? null,
+              );
+              showDetails();
+            }}
+          />
+        );
+      case "create-task":
+        return <CreateTaskView occurrence={view.occurrence} />;
+      case "details":
+        return (
+          <SavedFearDetails
+            fear={fear}
+            occurrences={occurrences}
+            onOccurrencesLoaded={setOccurrences}
+            onEdit={() => setView({ name: "edit" })}
+            onCreateTask={({ occurrence }) =>
+              setView({ name: "create-task", occurrence })
+            }
+            onEditOccurrence={({ occurrence }) =>
+              setView({ name: "occurrence", occurrence })
+            }
+          />
+        );
+    }
+  }
 
   return (
     <Modal
-      title={
-        view === "occurrence"
-          ? "Edit entry"
-          : view === "edit"
-            ? "Edit fear"
-            : "Fear details"
-      }
+      title={VIEW_TITLES[view.name]}
       onClose={() => {
         if (savingRef.current) return;
 
-        if (view !== "details") setView("details");
+        if (view.name !== "details") showDetails();
         else onClose();
       }}
       size="wide"
@@ -47,7 +110,7 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
       <div className="relative flex min-h-0 flex-1 flex-col">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
-            key={view}
+            key={view.name}
             tabIndex={-1}
             ref={(panel) => panel?.focus({ preventScroll: true })}
             initial={{ opacity: 0 }}
@@ -55,50 +118,7 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
             exit={{ opacity: 0 }}
             className="flex min-h-0 w-full flex-1 flex-col outline-none"
           >
-            {view === "edit" ? (
-              <EditFearForm
-                fear={fear}
-                onDiscard={() => setView("details")}
-                onSavingChange={({ isSaving }) => {
-                  savingRef.current = isSaving;
-                }}
-                onSaved={({ fear: updated }) => {
-                  onSaved({ fear: updated });
-                  setView("details");
-                }}
-              />
-            ) : view === "occurrence" && editingOccurrence ? (
-              <EditOccurrenceForm
-                key={editingOccurrence.id}
-                fearId={fear.id}
-                occurrence={editingOccurrence}
-                onDiscard={() => setView("details")}
-                onSavingChange={({ isSaving }) => {
-                  savingRef.current = isSaving;
-                }}
-                onSaved={({ occurrence: updated }) => {
-                  setOccurrences(
-                    (current) =>
-                      current?.map((occurrence) =>
-                        occurrence.id === updated.id ? updated : occurrence,
-                      ) ?? null,
-                  );
-                  setEditingOccurrence(updated);
-                  setView("details");
-                }}
-              />
-            ) : (
-              <SavedFearDetails
-                fear={fear}
-                occurrences={occurrences}
-                onOccurrencesLoaded={setOccurrences}
-                onEdit={() => setView("edit")}
-                onEditOccurrence={({ occurrence }) => {
-                  setEditingOccurrence(occurrence);
-                  setView("occurrence");
-                }}
-              />
-            )}
+            {renderView()}
           </motion.div>
         </AnimatePresence>
       </div>

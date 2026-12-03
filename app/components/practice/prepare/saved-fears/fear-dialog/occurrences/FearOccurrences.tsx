@@ -16,6 +16,7 @@ const OccurrencesSchema = z.object({ occurrences: z.array(OccurrenceSchema) });
 type Props = {
   fearId: string;
   occurrences: Occurrence[] | null;
+  onCreateTask: ({ occurrence }: { occurrence: Occurrence }) => void;
   onEdit: ({ occurrence }: { occurrence: Occurrence }) => void;
   onOccurrencesLoaded: (occurrences: Occurrence[]) => void;
 };
@@ -23,6 +24,7 @@ type Props = {
 export default function FearOccurrences({
   fearId,
   occurrences,
+  onCreateTask,
   onEdit,
   onOccurrencesLoaded,
 }: Props) {
@@ -125,6 +127,13 @@ export default function FearOccurrences({
                     </time>
 
                     <div className="flex shrink-0 items-center gap-3 justify-between">
+                      <button
+                        type="button"
+                        onClick={() => onCreateTask({ occurrence })}
+                        className="cursor-pointer rounded-lg py-1 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      >
+                        Create task
+                      </button>
                       <button
                         type="button"
                         onClick={() => onEdit({ occurrence })}
