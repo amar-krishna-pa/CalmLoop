@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import EditOccurrenceForm from "@/app/components/practice/prepare/saved-fears/fear-dialog/occurrences/EditOccurrenceForm";
-import type { Occurrence } from "@/app/lib/zod/occurrence-schema";
+import type { OccurrenceWithTaskCount } from "@/app/lib/zod/occurrence-schema";
 import Modal from "@/app/components/common/Modal";
 import EditFearForm from "@/app/components/practice/prepare/saved-fears/fear-dialog/EditFearForm";
 import SavedFearDetails from "@/app/components/practice/prepare/saved-fears/fear-dialog/SavedFearDetails";
@@ -19,8 +19,8 @@ type Props = {
 type View =
   | { name: "details" }
   | { name: "edit" }
-  | { name: "occurrence"; occurrence: Occurrence }
-  | { name: "create-task"; occurrence: Occurrence };
+  | { name: "occurrence"; occurrence: OccurrenceWithTaskCount }
+  | { name: "create-task"; occurrence: OccurrenceWithTaskCount };
 
 const VIEW_TITLES = {
   details: "Fear details",
@@ -31,7 +31,9 @@ const VIEW_TITLES = {
 
 export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
   const [view, setView] = useState<View>({ name: "details" });
-  const [occurrences, setOccurrences] = useState<Occurrence[] | null>(null);
+  const [occurrences, setOccurrences] = useState<
+    OccurrenceWithTaskCount[] | null
+  >(null);
 
   const savingRef = useRef(false);
 
@@ -69,7 +71,9 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
               setOccurrences(
                 (current) =>
                   current?.map((occurrence) =>
-                    occurrence.id === updated.id ? updated : occurrence,
+                    occurrence.id === updated.id
+                      ? { ...occurrence, ...updated }
+                      : occurrence,
                   ) ?? null,
               );
               showDetails();
@@ -82,7 +86,20 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
             fearId={fear.id}
             occurrence={view.occurrence}
             onCancel={showDetails}
-            onSaved={showDetails}
+            onSaved={({ occurrenceId }) => {
+              setOccurrences(
+                (current) =>
+                  current?.map((occurrence) =>
+                    occurrence.id === occurrenceId
+                      ? {
+                          ...occurrence,
+                          exposureTaskCount: occurrence.exposureTaskCount + 1,
+                        }
+                      : occurrence,
+                  ) ?? null,
+              );
+              showDetails();
+            }}
             onSavingChange={handleSavingChange}
           />
         );

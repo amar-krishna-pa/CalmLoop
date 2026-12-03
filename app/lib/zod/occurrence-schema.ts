@@ -8,3 +8,11 @@ export const OccurrenceSchema = z.object({
 });
 
 export type Occurrence = z.infer<typeof OccurrenceSchema>;
+
+export const OccurrenceWithTaskCountSchema = OccurrenceSchema.extend({
+  exposureTaskCount: z.number().int().nonnegative(),
+});
+
+export type OccurrenceWithTaskCount = z.infer<
+  typeof OccurrenceWithTaskCountSchema
+>;

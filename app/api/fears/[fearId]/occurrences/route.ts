@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { checkSession } from "@/app/lib/auth/check-session";
 import { db } from "@/app/lib/db";
-import { fearOccurrences } from "@/app/lib/db/schema";
+import { exposureTasks, fearOccurrences } from "@/app/lib/db/schema";
 
 // Next.js requires positional request and context arguments for route handlers.
 export async function GET(
@@ -34,6 +34,14 @@ export async function GET(
       evidence: fearOccurrences.evidence,
       behaviors: fearOccurrences.behaviors,
       createdAt: fearOccurrences.createdAt,
+      exposureTaskCount: db.$count(
+        exposureTasks,
+        and(
+          eq(exposureTasks.occurrenceId, fearOccurrences.id),
+          eq(exposureTasks.userId, userId),
+          eq(exposureTasks.fearId, parsedId.data),
+        ),
+      ),
     })
     .from(fearOccurrences)
     .where(

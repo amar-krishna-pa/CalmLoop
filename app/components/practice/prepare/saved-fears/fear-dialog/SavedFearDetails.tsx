@@ -1,17 +1,25 @@
 "use client";
 
-import type { Occurrence } from "@/app/lib/zod/occurrence-schema";
+import type { OccurrenceWithTaskCount } from "@/app/lib/zod/occurrence-schema";
 import HorizontalDivider from "@/app/components/common/HorizontalDivider";
 import FearOccurrences from "@/app/components/practice/prepare/saved-fears/fear-dialog/occurrences/FearOccurrences";
 import type { SavedFear } from "@/app/lib/zod/saved-fear-schema";
 
 type Props = {
   fear: SavedFear;
-  occurrences: Occurrence[] | null;
+  occurrences: OccurrenceWithTaskCount[] | null;
   onEdit: () => void;
-  onCreateTask: ({ occurrence }: { occurrence: Occurrence }) => void;
-  onEditOccurrence: ({ occurrence }: { occurrence: Occurrence }) => void;
-  onOccurrencesLoaded: (occurrences: Occurrence[]) => void;
+  onCreateTask: ({
+    occurrence,
+  }: {
+    occurrence: OccurrenceWithTaskCount;
+  }) => void;
+  onEditOccurrence: ({
+    occurrence,
+  }: {
+    occurrence: OccurrenceWithTaskCount;
+  }) => void;
+  onOccurrencesLoaded: (occurrences: OccurrenceWithTaskCount[]) => void;
 };
 
 export default function SavedFearDetails({

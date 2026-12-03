@@ -12,7 +12,7 @@ type Props = {
   fearId: string;
   occurrence: Occurrence;
   onCancel: () => void;
-  onSaved: () => void;
+  onSaved: ({ occurrenceId }: { occurrenceId: string }) => void;
   onSavingChange: ({ isSaving }: { isSaving: boolean }) => void;
 };
 
@@ -82,7 +82,7 @@ export default function CreateTaskForm({
       }
 
       const { task } = SavedTaskResponseSchema.parse(await response.json());
-      onSaved();
+      onSaved({ occurrenceId: task.occurrenceId });
     } catch {
       toast.error(
         "We couldn’t confirm whether your task was saved. You can close this form and check Exposure.",
