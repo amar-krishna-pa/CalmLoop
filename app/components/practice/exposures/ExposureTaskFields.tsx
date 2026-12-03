@@ -1,13 +1,9 @@
 "use client";
 
-import CompulsionsToAvoidEditor, {
-  type CompulsionDraft,
-} from "@/app/components/practice/exposures/CompulsionsToAvoidEditor";
 import SudsDropdown from "@/app/components/practice/shared/SudsDropdown";
 
 export type ExposureTaskFieldErrors = {
   action?: string[];
-  compulsionsToAvoid?: string[];
   expectedSuds?: string[];
 };
 
@@ -15,16 +11,10 @@ type Props = {
   formId: string;
   fearName: string;
   action: string;
-  compulsions: CompulsionDraft[];
   expectedSuds: number | null;
   fieldErrors: ExposureTaskFieldErrors;
   isSaving: boolean;
   onActionChange: ({ action }: { action: string }) => void;
-  onCompulsionsChange: ({
-    compulsions,
-  }: {
-    compulsions: CompulsionDraft[];
-  }) => void;
   onExpectedSudsChange: ({
     expectedSuds,
   }: {
@@ -36,12 +26,10 @@ export default function ExposureTaskFields({
   formId,
   fearName,
   action,
-  compulsions,
   expectedSuds,
   fieldErrors,
   isSaving,
   onActionChange,
-  onCompulsionsChange,
   onExpectedSudsChange,
 }: Props) {
   return (
@@ -60,17 +48,19 @@ export default function ExposureTaskFields({
           htmlFor={`${formId}-action`}
           className="text-xs font-medium text-primary"
         >
-          Action to practice
+          What will you practice?
         </label>
+        <p id={`${formId}-action-help`} className="text-xs text-muted">
+          Describe what you plan to do and any compulsion you want to resist.
+        </p>
         <textarea
           id={`${formId}-action`}
           value={action}
           onChange={(event) => onActionChange({ action: event.target.value })}
           rows={2}
           maxLength={2000}
-          placeholder="Avoid doing..."
           aria-invalid={Boolean(fieldErrors.action)}
-          aria-describedby={`${formId}-action-feedback`}
+          aria-describedby={`${formId}-action-help ${formId}-action-feedback`}
           className="input-base min-h-20 resize-y"
         />
         <p
@@ -79,24 +69,6 @@ export default function ExposureTaskFields({
           className="text-xs text-warning-text empty:hidden"
         >
           {fieldErrors.action?.[0]}
-        </p>
-      </div>
-
-      <div
-        role="group"
-        aria-label="Compulsions to avoid"
-        aria-describedby={`${formId}-compulsions-feedback`}
-      >
-        <CompulsionsToAvoidEditor
-          compulsions={compulsions}
-          onChange={onCompulsionsChange}
-        />
-        <p
-          id={`${formId}-compulsions-feedback`}
-          aria-live="polite"
-          className="text-xs text-warning-text empty:hidden"
-        >
-          {fieldErrors.compulsionsToAvoid?.[0]}
         </p>
       </div>
 

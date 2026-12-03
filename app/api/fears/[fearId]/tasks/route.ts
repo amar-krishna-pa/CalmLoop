@@ -130,7 +130,6 @@ export async function POST(
       userId,
       fearId: fear.id,
       action: parsed.data.action,
-      compulsionsToAvoid: parsed.data.compulsionsToAvoid,
       expectedSuds: parsed.data.expectedSuds,
     })
     .returning();

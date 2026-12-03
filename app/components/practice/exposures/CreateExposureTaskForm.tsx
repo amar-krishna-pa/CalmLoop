@@ -7,7 +7,6 @@ import { z } from "zod";
 
 import HorizontalDivider from "@/app/components/common/HorizontalDivider";
 import LoadingSpinner from "@/app/components/loaders/LoadingSpinner";
-import type { CompulsionDraft } from "@/app/components/practice/exposures/CompulsionsToAvoidEditor";
 import ExposureTaskFields, {
   type ExposureTaskFieldErrors,
 } from "@/app/components/practice/exposures/ExposureTaskFields";
@@ -35,7 +34,6 @@ export default function CreateExposureTaskForm({
   const formId = useId();
 
   const [action, setAction] = useState("");
-  const [compulsions, setCompulsions] = useState<CompulsionDraft[]>([]);
   const [expectedSuds, setExpectedSuds] = useState<number | null>(null);
   const [fieldErrors, setFieldErrors] = useState<ExposureTaskFieldErrors>({});
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +46,6 @@ export default function CreateExposureTaskForm({
 
     const parsed = CreateExposureTaskSchema.safeParse({
       action,
-      compulsionsToAvoid: compulsions.map(({ value }) => value),
       expectedSuds,
     });
     setError(null);
@@ -93,7 +90,6 @@ export default function CreateExposureTaskForm({
       if (data.task.fearId !== fearId) throw new Error("Unexpected fear");
 
       setAction("");
-      setCompulsions([]);
       setExpectedSuds(null);
       toast.success("Task saved.");
       onSaved();
@@ -126,14 +122,10 @@ export default function CreateExposureTaskForm({
         formId={formId}
         fearName={fearName}
         action={action}
-        compulsions={compulsions}
         expectedSuds={expectedSuds}
         fieldErrors={fieldErrors}
         isSaving={isSaving}
         onActionChange={({ action: updated }) => setAction(updated)}
-        onCompulsionsChange={({ compulsions: updated }) =>
-          setCompulsions(updated)
-        }
         onExpectedSudsChange={({ expectedSuds: updated }) =>
           setExpectedSuds(updated)
         }
