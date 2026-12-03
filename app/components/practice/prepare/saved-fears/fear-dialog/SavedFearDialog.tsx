@@ -32,6 +32,7 @@ const VIEW_TITLES = {
 export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
   const [view, setView] = useState<View>({ name: "details" });
   const [occurrences, setOccurrences] = useState<Occurrence[] | null>(null);
+
   const savingRef = useRef(false);
 
   function showDetails() {
@@ -77,7 +78,13 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
         );
       case "create-task":
         return (
-          <CreateTaskForm occurrence={view.occurrence} onCancel={showDetails} />
+          <CreateTaskForm
+            fearId={fear.id}
+            occurrence={view.occurrence}
+            onCancel={showDetails}
+            onSaved={showDetails}
+            onSavingChange={handleSavingChange}
+          />
         );
       case "details":
         return (
