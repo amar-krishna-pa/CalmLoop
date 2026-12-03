@@ -76,7 +76,9 @@ export default function SavedFearDialog({ fear, onClose, onSaved }: Props) {
           />
         );
       case "create-task":
-        return <CreateTaskView occurrence={view.occurrence} />;
+        return (
+          <CreateTaskView occurrence={view.occurrence} onCancel={showDetails} />
+        );
       case "details":
         return (
           <SavedFearDetails
