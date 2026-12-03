@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { z } from "zod";
 import ExposureTasksLoader from "@/app/components/loaders/ExposureTasksLoader";
 import LoadingSpinner from "@/app/components/loaders/LoadingSpinner";
-import CreateExposureTaskButton from "@/app/components/practice/exposures/CreateExposureTaskButton";
 import ExposureTasksList from "@/app/components/practice/exposures/ExposureTasksList";
 import ExposureSituations from "@/app/components/practice/exposures/ExposureSituations";
 import {
@@ -27,11 +26,8 @@ export default function ExposureTasksSection({ fearId, fearName }: Props) {
   const [attempt, setAttempt] = useState(0);
   const [isRetrying, setIsRetrying] = useState(false);
 
-  const controllerRef = useRef<AbortController | null>(null);
-
   useEffect(() => {
     const controller = new AbortController();
-    controllerRef.current = controller;
 
     async function loadTasks() {
       try {
@@ -78,20 +74,7 @@ export default function ExposureTasksSection({ fearId, fearName }: Props) {
         <h3 id={headingId} className="text-sm font-semibold text-primary">
           Tasks
         </h3>
-        <div className="flex flex-wrap items-center gap-2">
-          <ExposureSituations fearId={fearId} fearName={fearName} />
-          <CreateExposureTaskButton
-            fearId={fearId}
-            fearName={fearName}
-            onSaved={() => {
-              controllerRef.current?.abort();
-              setTasks(null);
-              setError(null);
-              setIsRetrying(false);
-              setAttempt((current) => current + 1);
-            }}
-          />
-        </div>
+        <ExposureSituations fearId={fearId} fearName={fearName} />
       </div>
 
       {error ? (
